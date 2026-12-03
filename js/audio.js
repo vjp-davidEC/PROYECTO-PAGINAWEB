@@ -18,13 +18,14 @@
       this.timer = null;
       this.beatTimer = null;
 
-      // HTML5 <audio> adjunto al DOM (imprescindible en iPhone/iOS para seguir sonando con pantalla apagada)
+      // HTML5 <audio> adjunto al DOM sin display:none (requisito de iOS WebKit para mantener audio al bloquear)
       this.htmlAudio = document.createElement('audio');
       this.htmlAudio.preload = 'auto';
       this.htmlAudio.playsInline = true;
       this.htmlAudio.setAttribute('playsinline', '');
       this.htmlAudio.setAttribute('webkit-playsinline', '');
-      this.htmlAudio.style.display = 'none';
+      this.htmlAudio.style.cssText =
+        'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0.001;pointer-events:none;';
       if (document.body) {
         document.body.appendChild(this.htmlAudio);
       } else {
@@ -33,6 +34,9 @@
         });
       }
       this._synthWavCache = {};
+      this._coverBlobCache = {};
+      this._lastMediaSessionKey = '';
+      this._lastPosUpdateSec = -1;
       this._mobileUnlocked = false;
       this._bindHtmlAudioEvents();
       this._bindMobileUnlock();
@@ -89,7 +93,7 @@
 
       this.htmlAudio.addEventListener('pause', () => {
         const t = this.getCurrentTrack();
-        if (!usesHtmlAudio(t) || !this.playing) return;
+        if (this._switchingTrack || !usesHtmlAudio(t) || !this.playing) return;
         if (this.htmlAudio.ended) return;
         this.playing = false;
         this._emit();
@@ -180,23 +184,74 @@
       } catch (_) {}
     }
 
-    // Actualiza título, artista y portada en la pantalla de bloqueo real del móvil
-    _syncMediaSession() {
+    // Convierte portada (relativa, https o data:image base64) a una URL válida para la pantalla de bloqueo de iOS
+    _resolveArtworkForMediaSession(coverUrl) {
+      const fallbackUrl = new URL('img/soundazar-logo.png', global.location.href).href;
+      const raw = String(coverUrl || '').trim();
+      if (!raw) {
+        return [{ src: fallbackUrl, sizes: '290x290', type: 'image/png' }];
+      }
+      if (/^https?:\/\//i.test(raw)) {
+        return [
+          { src: raw, sizes: '480x360', type: 'image/jpeg' },
+          { src: fallbackUrl, sizes: '290x290', type: 'image/png' }
+        ];
+      }
+      if (raw.startsWith('data:image/')) {
+        if (!this._coverBlobCache[raw]) {
+          try {
+            const parts = raw.split(',');
+            const mimeMatch = parts[0].match(/data:(image\/[a-zA-Z0-9.+-]+);base64/i);
+            const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+            const bin = atob(parts[1] || '');
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            this._coverBlobCache[raw] = {
+              url: URL.createObjectURL(new Blob([bytes], { type: mime })),
+              mime
+            };
+          } catch (_) {
+            return [{ src: fallbackUrl, sizes: '290x290', type: 'image/png' }];
+          }
+        }
+        const entry = this._coverBlobCache[raw];
+        return [
+          { src: entry.url, sizes: '320x320', type: entry.mime },
+          { src: fallbackUrl, sizes: '290x290', type: 'image/png' }
+        ];
+      }
+      try {
+        const abs = new URL(raw, global.location.href).href;
+        const type = abs.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg';
+        return [{ src: abs, sizes: '320x320', type }];
+      } catch (_) {
+        return [{ src: fallbackUrl, sizes: '290x290', type: 'image/png' }];
+      }
+    }
+
+    // Actualiza título, artista y portada en la pantalla de bloqueo real del móvil (solo cuando cambia de pista)
+    _syncMediaSession(forceMeta = false) {
       if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
       const t = this.getCurrentTrack();
       if (!t) return;
       try {
         navigator.mediaSession.playbackState = this.playing ? 'playing' : 'paused';
-        if (typeof global.MediaMetadata === 'function') {
-          const cover = t.coverUrl || 'img/soundazar-logo.png';
+        const metaKey = `${t.id}|${t.title}|${t.coverUrl || ''}`;
+        if ((forceMeta || metaKey !== this._lastMediaSessionKey) && typeof global.MediaMetadata === 'function') {
+          this._lastMediaSessionKey = metaKey;
           navigator.mediaSession.metadata = new global.MediaMetadata({
             title: t.title || 'SoundAzar',
             artist: (t.sub && t.sub.split('•')[0].trim()) || 'SoundAzar',
             album: t.category || 'SoundAzar',
-            artwork: [{ src: cover, sizes: '320x320', type: 'image/jpeg' }]
+            artwork: this._resolveArtworkForMediaSession(t.coverUrl)
           });
         }
-        if (typeof navigator.mediaSession.setPositionState === 'function' && this.duration > 0) {
+        if (
+          typeof navigator.mediaSession.setPositionState === 'function' &&
+          this.duration > 0 &&
+          this.elapsed !== this._lastPosUpdateSec
+        ) {
+          this._lastPosUpdateSec = this.elapsed;
           navigator.mediaSession.setPositionState({
             duration: this.duration,
             playbackRate: 1,
@@ -424,11 +479,37 @@
       } else if (this.idx >= this.tracks.length) {
         this.idx = 0;
       }
-      // Precarga la API de YouTube si hay enlaces YT para que en iPhone/Android suene al primer toque
-      if (this.tracks.some((t) => t.sourceType === 'youtube')) {
-        this._ensureYouTubeAPI();
-      }
+      // Precarga en segundo plano las URLs de caché local de los MP3 para que cambien sin cortes con pantalla apagada
+      this._prefetchMp3Cache();
       this._emit();
+    }
+
+    // Calienta la caché local de MP3 en segundo plano para evitar esperas async al cambiar de canción en iOS
+    _prefetchMp3Cache() {
+      if (!global.SoundAzarDB || !global.SoundAzarDB.getAudioBlobUrl) return;
+      this.tracks
+        .filter((t) => t && t.sourceType === 'mp3' && (t.localBlobKey || t.chunkCount > 0))
+        .slice(0, 6)
+        .forEach((t) => {
+          global.SoundAzarDB.getAudioBlobUrl(t.localBlobKey || t.id, t).catch(() => {});
+        });
+    }
+
+    // Destruye el iframe de YouTube al cambiar a MP3 o pista original para que iOS libere su portada y sesión
+    _destroyYouTubePlayer() {
+      this._stopYtPoller();
+      this.pendingYtVideoId = null;
+      this.pendingYtAutoPlay = false;
+      if (this.ytPlayer) {
+        try { this.ytPlayer.stopVideo(); } catch (_) {}
+        try { this.ytPlayer.destroy(); } catch (_) {}
+        this.ytPlayer = null;
+      }
+      this.ytReady = false;
+      const host = document.getElementById('sa-yt-hidden-host');
+      if (host && host.parentNode) {
+        host.parentNode.removeChild(host);
+      }
     }
 
     onUpdate(fn) {
@@ -569,8 +650,8 @@
       this.step++;
     }
 
-    // Detiene los tres motores de audio antes de cambiar de pista o pausar
-    _stopAllBackends() {
+    // Detiene los motores que no se vayan a usar (sin pausar <audio> innecesariamente en cambios continuos)
+    _stopAllBackends(keepHtmlAudio = false) {
       clearInterval(this.timer);
       clearInterval(this.beatTimer);
       this._stopYtPoller();
@@ -578,7 +659,9 @@
         this.master.gain.cancelScheduledValues(this.ctx.currentTime);
         this.master.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.03);
       }
-      try { this.htmlAudio.pause(); } catch (_) {}
+      if (!keepHtmlAudio) {
+        try { this.htmlAudio.pause(); } catch (_) {}
+      }
       if (this.ytPlayer && this.ytReady) {
         try { this.ytPlayer.pauseVideo(); } catch (_) {}
       }
@@ -593,16 +676,23 @@
 
       // 1. MP3 Track (Local file Blob or Direct MP3 URL)
       if (t.sourceType === 'mp3') {
-        this._stopAllBackends();
-        let srcUrl = t.audioUrl || '';
-        if ((t.localBlobKey || t.chunkCount > 0) && global.SoundAzarDB && global.SoundAzarDB.getAudioBlobUrl) {
-          const blobUrl = await global.SoundAzarDB.getAudioBlobUrl(t.localBlobKey || t.id, t);
+        // Destruye el iframe de YouTube para que iOS libere la portada antigua y deje el control a <audio>
+        this._destroyYouTubePlayer();
+        this._stopAllBackends(true);
+        const cacheKey = t.localBlobKey || t.id;
+        let srcUrl =
+          (global.SoundAzarDB && global.SoundAzarDB.blobUrlCache && global.SoundAzarDB.blobUrlCache[cacheKey]) ||
+          t.audioUrl ||
+          '';
+        if (!srcUrl && (t.localBlobKey || t.chunkCount > 0) && global.SoundAzarDB && global.SoundAzarDB.getAudioBlobUrl) {
+          const blobUrl = await global.SoundAzarDB.getAudioBlobUrl(cacheKey, t);
           if (blobUrl) srcUrl = blobUrl;
         }
         if (!srcUrl) {
           this._emitError('El archivo MP3 local no está disponible en este navegador.');
           return false;
         }
+        this._switchingTrack = true;
         if (this.htmlAudio.dataset.trackId !== t.id || this.htmlAudio.src !== srcUrl) {
           this.htmlAudio.src = srcUrl;
           this.htmlAudio.dataset.trackId = t.id;
@@ -611,10 +701,13 @@
         this.htmlAudio.volume = this.volume;
         try {
           await this.htmlAudio.play();
+          this._switchingTrack = false;
           this.playing = true;
+          this._syncMediaSession(true);
           this._emit();
           return true;
         } catch (err) {
+          this._switchingTrack = false;
           this.playing = false;
           this._emitError('Pulsa de nuevo para reproducir el audio MP3.');
           this._emit();
@@ -624,8 +717,9 @@
 
       // 2. YouTube Track
       if (t.sourceType === 'youtube' && t.youtubeId) {
-        this._stopAllBackends();
+        this._stopAllBackends(false);
         this.playing = true;
+        this._syncMediaSession(true);
         this._emit();
 
         if (!this.ytReady || !this.ytPlayer) {
@@ -655,7 +749,9 @@
       }
 
       // 3. Original Synth Track (reproducida como WAV en <audio> para funcionar con pantalla bloqueada en iPhone/Android)
-      this._stopAllBackends();
+      this._destroyYouTubePlayer();
+      this._stopAllBackends(true);
+      this._switchingTrack = true;
       try {
         const wavUrl = this._getSynthWavUrl(t);
         if (this.htmlAudio.dataset.trackId !== t.id || this.htmlAudio.src !== wavUrl) {
@@ -666,10 +762,13 @@
         this.duration = 30;
         this.htmlAudio.volume = this.volume;
         await this.htmlAudio.play();
+        this._switchingTrack = false;
         this.playing = true;
+        this._syncMediaSession(true);
         this._emit();
         return true;
       } catch (_) {
+        this._switchingTrack = false;
         // Respaldo Web Audio API si el navegador bloqueó <audio>
         if (!this._ensureSynthAudio()) return false;
         this.duration = 30;
@@ -709,18 +808,20 @@
       else this.play();
     }
 
-    // Cambia a la pista indicada por índice (recorriendo la lista en orden circular)
+    // Cambia a la pista indicada sin cortar la sesión de audio de iOS si ya estaba sonando
     selectTrack(index, autoPlay = false) {
       if (!this.tracks.length) return;
-      const wasPlaying = this.playing;
-      this.pause();
+      const shouldPlay = autoPlay || this.playing;
       this.idx = ((index % this.tracks.length) + this.tracks.length) % this.tracks.length;
       this.elapsed = 0;
       const t = this.getCurrentTrack();
       this.duration = t && (!t.sourceType || t.sourceType === 'synth') ? 30 : 0;
-      if (autoPlay || wasPlaying) {
+      if (shouldPlay) {
         this.play();
       } else {
+        this._stopAllBackends(false);
+        this.playing = false;
+        this._syncMediaSession(true);
         this._emit();
       }
     }
