@@ -18,12 +18,21 @@
       this.timer = null;
       this.beatTimer = null;
 
-      // HTML5 MP3 audio element (playsinline obligatorio para iPhone Safari)
-      this.htmlAudio = new Audio();
+      // HTML5 <audio> adjunto al DOM (imprescindible en iPhone/iOS para seguir sonando con pantalla apagada)
+      this.htmlAudio = document.createElement('audio');
       this.htmlAudio.preload = 'auto';
       this.htmlAudio.playsInline = true;
       this.htmlAudio.setAttribute('playsinline', '');
       this.htmlAudio.setAttribute('webkit-playsinline', '');
+      this.htmlAudio.style.display = 'none';
+      if (document.body) {
+        document.body.appendChild(this.htmlAudio);
+      } else {
+        document.addEventListener('DOMContentLoaded', () => {
+          if (document.body && !this.htmlAudio.parentNode) document.body.appendChild(this.htmlAudio);
+        });
+      }
+      this._synthWavCache = {};
       this._mobileUnlocked = false;
       this._bindHtmlAudioEvents();
       this._bindMobileUnlock();
@@ -49,11 +58,13 @@
       this.errorListeners = [];
     }
 
-    // Conecta los eventos del reproductor HTML5 <audio> (progreso, duración, fin y errores)
+    // Conecta los eventos del reproductor HTML5 <audio> (MP3 y pistas originales WAV para iPhone en bloqueo)
     _bindHtmlAudioEvents() {
+      const usesHtmlAudio = (t) => t && (t.sourceType === 'mp3' || !t.sourceType || t.sourceType === 'synth');
+
       this.htmlAudio.addEventListener('timeupdate', () => {
         const t = this.getCurrentTrack();
-        if (!t || t.sourceType !== 'mp3') return;
+        if (!usesHtmlAudio(t)) return;
         this.elapsed = Math.floor(this.htmlAudio.currentTime || 0);
         if (isFinite(this.htmlAudio.duration) && this.htmlAudio.duration > 0) {
           this.duration = Math.floor(this.htmlAudio.duration);
@@ -63,7 +74,7 @@
 
       this.htmlAudio.addEventListener('loadedmetadata', () => {
         const t = this.getCurrentTrack();
-        if (!t || t.sourceType !== 'mp3') return;
+        if (!usesHtmlAudio(t)) return;
         if (isFinite(this.htmlAudio.duration) && this.htmlAudio.duration > 0) {
           this.duration = Math.floor(this.htmlAudio.duration);
           this._emit();
@@ -72,15 +83,32 @@
 
       this.htmlAudio.addEventListener('ended', () => {
         const t = this.getCurrentTrack();
-        if (!t || t.sourceType !== 'mp3') return;
+        if (!usesHtmlAudio(t)) return;
         this.next(true);
+      });
+
+      this.htmlAudio.addEventListener('pause', () => {
+        const t = this.getCurrentTrack();
+        if (!usesHtmlAudio(t) || !this.playing) return;
+        if (this.htmlAudio.ended) return;
+        this.playing = false;
+        this._emit();
+      });
+
+      this.htmlAudio.addEventListener('play', () => {
+        const t = this.getCurrentTrack();
+        if (!usesHtmlAudio(t)) return;
+        if (!this.playing) {
+          this.playing = true;
+          this._emit();
+        }
       });
 
       this.htmlAudio.addEventListener('error', () => {
         const t = this.getCurrentTrack();
-        if (!t || t.sourceType !== 'mp3' || !this.playing) return;
+        if (!usesHtmlAudio(t) || !this.playing) return;
         this.playing = false;
-        this._emitError('No se pudo reproducir el archivo/URL MP3. Verifica que el enlace sea válido.');
+        this._emitError('No se pudo reproducir el audio. Verifica que el archivo o enlace sea válido.');
         this._emit();
       });
     }
@@ -168,7 +196,93 @@
             artwork: [{ src: cover, sizes: '320x320', type: 'image/jpeg' }]
           });
         }
+        if (typeof navigator.mediaSession.setPositionState === 'function' && this.duration > 0) {
+          navigator.mediaSession.setPositionState({
+            duration: this.duration,
+            playbackRate: 1,
+            position: Math.min(this.duration, Math.max(0, this.elapsed))
+          });
+        }
       } catch (_) {}
+    }
+
+    // Sintetiza una pista original SoundAzar en un WAV en memoria para que siga sonando con el iPhone bloqueado
+    _getSynthWavUrl(track) {
+      const key = track.id || track.mode || 'chill';
+      if (this._synthWavCache[key]) return this._synthWavCache[key];
+
+      const sampleRate = 22050;
+      const durationSec = 30;
+      const numSamples = sampleRate * durationSec;
+      const notes = track.notes || [220, 261.63, 329.63, 392, 329.63, 261.63];
+      const tempo = track.tempo || 80;
+      const beatSec = 60 / tempo;
+      const mode = track.mode || 'chill';
+
+      const buffer = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(buffer);
+      const writeStr = (off, str) => {
+        for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i));
+      };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true); // PCM
+      view.setUint16(22, 1, true); // Mono
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, numSamples * 2, true);
+
+      const tri = (ph) => 4 * Math.abs(ph - Math.floor(ph) - 0.5) - 1;
+      const saw = (ph) => 2 * (ph - Math.floor(ph)) - 1;
+
+      for (let i = 0; i < numSamples; i++) {
+        const t = i / sampleRate;
+        const step = Math.floor(t / beatSec);
+        const localT = t - step * beatSec;
+        const norm = localT / beatSec;
+        const f = notes[step % notes.length];
+        const attack = Math.min(1, localT / 0.03);
+        const decay = Math.exp(-2.4 * norm);
+        const env = attack * decay;
+
+        let mix = 0;
+        if (mode === 'gym') {
+          const lead = saw(f * t) * 0.16 * env;
+          const sub = Math.sin(2 * Math.PI * (f * 0.5) * t) * 0.18 * env;
+          let kick = 0;
+          if (step % 2 === 0 && localT < 0.16) {
+            const kFreq = 135 * Math.exp(-18 * localT) + 42;
+            kick = Math.sin(2 * Math.PI * kFreq * localT) * Math.exp(-14 * localT) * 0.36;
+          }
+          mix = lead + sub + kick;
+        } else if (mode === 'study') {
+          const keys = tri(f * t) * 0.18 * env;
+          const third = Math.sin(2 * Math.PI * (f * 1.25) * t) * 0.07 * env;
+          const fifth = Math.sin(2 * Math.PI * (f * 1.5) * t) * 0.05 * env;
+          mix = keys + third + fifth;
+        } else {
+          const pad = Math.sin(2 * Math.PI * f * t) * 0.2 * Math.sin(Math.PI * norm);
+          const sub = tri(f * 0.5 * t) * 0.11 * Math.sin(Math.PI * norm);
+          const shimmer = Math.sin(2 * Math.PI * (f * 1.5) * t) * 0.04 * env;
+          mix = pad + sub + shimmer;
+        }
+
+        // Suavizado al principio y final de los 30s
+        const fade = Math.min(1, t / 0.15, (durationSec - t) / 0.3);
+        const sample = Math.max(-0.92, Math.min(0.92, mix * fade));
+        view.setInt16(44 + i * 2, Math.round(sample * 32767), true);
+      }
+
+      const blob = new Blob([buffer], { type: 'audio/wav' });
+      const url = URL.createObjectURL(blob);
+      this._synthWavCache[key] = url;
+      return url;
     }
 
     // Carga de forma diferida la API de YouTube IFrame en un contenedor oculto de solo audio
@@ -540,31 +654,47 @@
         }
       }
 
-      // 3. Original Synth Track
+      // 3. Original Synth Track (reproducida como WAV en <audio> para funcionar con pantalla bloqueada en iPhone/Android)
       this._stopAllBackends();
-      if (!this._ensureSynthAudio()) return false;
-      this.duration = 30;
-      this.playing = true;
-      this.step = 0;
-      if (this.master && this.ctx) {
-        this.master.gain.cancelScheduledValues(this.ctx.currentTime);
-        this.master.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.03);
-      }
-      this._scheduleBeat();
-      this.beatTimer = setInterval(
-        () => this._scheduleBeat(),
-        Math.round(60000 / ((t && t.tempo) || 80))
-      );
-      this.timer = setInterval(() => {
-        this.elapsed++;
-        if (this.elapsed >= this.duration) {
-          this.next(true);
-          return;
+      try {
+        const wavUrl = this._getSynthWavUrl(t);
+        if (this.htmlAudio.dataset.trackId !== t.id || this.htmlAudio.src !== wavUrl) {
+          this.htmlAudio.src = wavUrl;
+          this.htmlAudio.dataset.trackId = t.id;
+          this.elapsed = 0;
         }
+        this.duration = 30;
+        this.htmlAudio.volume = this.volume;
+        await this.htmlAudio.play();
+        this.playing = true;
         this._emit();
-      }, 1000);
-      this._emit();
-      return true;
+        return true;
+      } catch (_) {
+        // Respaldo Web Audio API si el navegador bloqueó <audio>
+        if (!this._ensureSynthAudio()) return false;
+        this.duration = 30;
+        this.playing = true;
+        this.step = 0;
+        if (this.master && this.ctx) {
+          this.master.gain.cancelScheduledValues(this.ctx.currentTime);
+          this.master.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.03);
+        }
+        this._scheduleBeat();
+        this.beatTimer = setInterval(
+          () => this._scheduleBeat(),
+          Math.round(60000 / ((t && t.tempo) || 80))
+        );
+        this.timer = setInterval(() => {
+          this.elapsed++;
+          if (this.elapsed >= this.duration) {
+            this.next(true);
+            return;
+          }
+          this._emit();
+        }, 1000);
+        this._emit();
+        return true;
+      }
     }
 
     // Pausa la reproducción activa y notifica a la interfaz
@@ -616,7 +746,7 @@
       const targetSec = Math.max(0, Math.min(maxDur, Math.round(seconds)));
       this.elapsed = targetSec;
 
-      if (t && t.sourceType === 'mp3') {
+      if (t && (t.sourceType === 'mp3' || !t.sourceType || t.sourceType === 'synth')) {
         try { this.htmlAudio.currentTime = targetSec; } catch (_) {}
       } else if (t && t.sourceType === 'youtube' && this.ytPlayer && this.ytReady) {
         try { this.ytPlayer.seekTo(targetSec, true); } catch (_) {}
