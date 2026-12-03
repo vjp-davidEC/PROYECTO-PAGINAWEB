@@ -1,6 +1,9 @@
 /* ==========================================================================
-   SoundAzar — Web Audio Synthesizer Engine (ForegroundService Simulation)
-   Generates original live audio for Chill, Gym, Study modes with volume control.
+   audio.js — Motor de Audio Unificado de SoundAzar
+   Gestiona 3 fuentes de sonido desde una sola interfaz:
+   1) Pistas MP3 (subidas a Firebase en bloques o por URL directa) con HTML5 Audio.
+   2) Flujos de solo audio de YouTube usando la YouTube IFrame Player API oculta.
+   3) Pistas originales generadas en tiempo real con Web Audio API (Chill/Gym/Study).
    ========================================================================== */
 
 (function (global) {
@@ -8,20 +11,201 @@
 
   class SoundAzarAudioEngine {
     constructor() {
+      // Web Audio synth state
       this.ctx = null;
       this.master = null;
+      this.step = 0;
+      this.timer = null;
+      this.beatTimer = null;
+
+      // HTML5 MP3 audio element
+      this.htmlAudio = new Audio();
+      this.htmlAudio.preload = 'metadata';
+      this.htmlAudio.crossOrigin = 'anonymous';
+      this._bindHtmlAudioEvents();
+
+      // YouTube IFrame API state
+      this.ytPlayer = null;
+      this.ytReady = false;
+      this.ytLoading = false;
+      this.ytPollTimer = null;
+      this.pendingYtVideoId = null;
+      this.pendingYtAutoPlay = false;
+
+      // Unified player state
       this.playing = false;
-      this.volume = 0.65;
+      this.volume = 0.7;
       this.tracks = [];
       this.idx = 0;
       this.elapsed = 0;
       this.duration = 30;
-      this.step = 0;
-      this.timer = null;
-      this.beatTimer = null;
+      this.errorMessage = '';
       this.listeners = [];
+      this.errorListeners = [];
     }
 
+    // Conecta los eventos del reproductor HTML5 <audio> (progreso, duración, fin y errores)
+    _bindHtmlAudioEvents() {
+      this.htmlAudio.addEventListener('timeupdate', () => {
+        const t = this.getCurrentTrack();
+        if (!t || t.sourceType !== 'mp3') return;
+        this.elapsed = Math.floor(this.htmlAudio.currentTime || 0);
+        if (isFinite(this.htmlAudio.duration) && this.htmlAudio.duration > 0) {
+          this.duration = Math.floor(this.htmlAudio.duration);
+        }
+        this._emit();
+      });
+
+      this.htmlAudio.addEventListener('loadedmetadata', () => {
+        const t = this.getCurrentTrack();
+        if (!t || t.sourceType !== 'mp3') return;
+        if (isFinite(this.htmlAudio.duration) && this.htmlAudio.duration > 0) {
+          this.duration = Math.floor(this.htmlAudio.duration);
+          this._emit();
+        }
+      });
+
+      this.htmlAudio.addEventListener('ended', () => {
+        const t = this.getCurrentTrack();
+        if (!t || t.sourceType !== 'mp3') return;
+        this.next(true);
+      });
+
+      this.htmlAudio.addEventListener('error', () => {
+        const t = this.getCurrentTrack();
+        if (!t || t.sourceType !== 'mp3') return;
+        this.playing = false;
+        this._emitError('No se pudo reproducir el archivo/URL MP3. Verifica que el enlace sea válido.');
+        this._emit();
+      });
+    }
+
+    // Carga de forma diferida la API de YouTube IFrame en un contenedor oculto de solo audio
+    _ensureYouTubeAPI() {
+      if (this.ytReady && this.ytPlayer) return Promise.resolve(this.ytPlayer);
+
+      return new Promise((resolve) => {
+        const createPlayer = () => {
+          if (this.ytPlayer) {
+            if (this.ytReady) resolve(this.ytPlayer);
+            return;
+          }
+          let host = document.getElementById('sa-yt-hidden-host');
+          if (!host) {
+            host = document.createElement('div');
+            host.id = 'sa-yt-hidden-host';
+            host.style.cssText =
+              'position:fixed;width:2px;height:2px;left:-9999px;top:-9999px;opacity:0.01;pointer-events:none;overflow:hidden;';
+            const inner = document.createElement('div');
+            inner.id = 'sa-yt-player-frame';
+            host.appendChild(inner);
+            document.body.appendChild(host);
+          }
+
+          this.ytPlayer = new global.YT.Player('sa-yt-player-frame', {
+            height: '2',
+            width: '2',
+            playerVars: {
+              autoplay: 0,
+              controls: 0,
+              disablekb: 1,
+              fs: 0,
+              playsinline: 1,
+              origin: global.location && global.location.origin && global.location.origin !== 'null'
+                ? global.location.origin
+                : undefined
+            },
+            events: {
+              onReady: () => {
+                this.ytReady = true;
+                try {
+                  this.ytPlayer.setVolume(Math.round(this.volume * 100));
+                } catch (_) {}
+                if (this.pendingYtVideoId) {
+                  const vid = this.pendingYtVideoId;
+                  const auto = this.pendingYtAutoPlay;
+                  this.pendingYtVideoId = null;
+                  if (auto) this.ytPlayer.loadVideoById(vid);
+                  else this.ytPlayer.cueVideoById(vid);
+                }
+                resolve(this.ytPlayer);
+              },
+              onStateChange: (ev) => {
+                const t = this.getCurrentTrack();
+                if (!t || t.sourceType !== 'youtube') return;
+                const YTState = global.YT ? global.YT.PlayerState : {};
+                if (ev.data === YTState.PLAYING) {
+                  this.playing = true;
+                  this._startYtPoller();
+                  this._emit();
+                } else if (ev.data === YTState.PAUSED) {
+                  this.playing = false;
+                  this._stopYtPoller();
+                  this._emit();
+                } else if (ev.data === YTState.ENDED) {
+                  this._stopYtPoller();
+                  this.next(true);
+                }
+              },
+              onError: (ev) => {
+                this.playing = false;
+                this._stopYtPoller();
+                const code = ev && ev.data;
+                if (code === 101 || code === 150) {
+                  this._emitError('Este vídeo de YouTube bloquea reproducción externa. Prueba otro enlace.');
+                } else {
+                  this._emitError('No se pudo cargar el audio de YouTube (código ' + code + ').');
+                }
+                this._emit();
+              }
+            }
+          });
+        };
+
+        if (global.YT && global.YT.Player) {
+          createPlayer();
+          return;
+        }
+
+        const prevCallback = global.onYouTubeIframeAPIReady;
+        global.onYouTubeIframeAPIReady = () => {
+          if (typeof prevCallback === 'function') {
+            try { prevCallback(); } catch (_) {}
+          }
+          createPlayer();
+        };
+
+        if (!this.ytLoading) {
+          this.ytLoading = true;
+          const script = document.createElement('script');
+          script.src = 'https://www.youtube.com/iframe_api';
+          script.async = true;
+          document.head.appendChild(script);
+        }
+      });
+    }
+
+    // Consulta cada 500 ms el segundo actual y la duración del vídeo de YouTube
+    _startYtPoller() {
+      this._stopYtPoller();
+      this.ytPollTimer = setInterval(() => {
+        if (!this.ytPlayer || !this.ytReady) return;
+        try {
+          const cur = this.ytPlayer.getCurrentTime();
+          const dur = this.ytPlayer.getDuration();
+          if (isFinite(cur)) this.elapsed = Math.floor(cur);
+          if (isFinite(dur) && dur > 0) this.duration = Math.floor(dur);
+          this._emit();
+        } catch (_) {}
+      }, 500);
+    }
+
+    _stopYtPoller() {
+      clearInterval(this.ytPollTimer);
+      this.ytPollTimer = null;
+    }
+
+    // Actualiza la lista de canciones manteniendo seleccionada la pista actual si sigue existiendo
     setTracks(tracks) {
       const currentId = this.tracks[this.idx] ? this.tracks[this.idx].id : null;
       this.tracks = Array.isArray(tracks) && tracks.length ? tracks.slice() : [];
@@ -41,12 +225,24 @@
       };
     }
 
+    onError(fn) {
+      this.errorListeners.push(fn);
+      return () => {
+        this.errorListeners = this.errorListeners.filter((f) => f !== fn);
+      };
+    }
+
+    _emitError(msg) {
+      this.errorMessage = msg;
+      this.errorListeners.forEach((fn) => {
+        try { fn(msg); } catch (_) {}
+      });
+    }
+
     _emit() {
       const snapshot = this.getState();
       this.listeners.forEach((fn) => {
-        try {
-          fn(snapshot);
-        } catch (_) {}
+        try { fn(snapshot); } catch (_) {}
       });
     }
 
@@ -65,7 +261,8 @@
       };
     }
 
-    _ensureAudio() {
+    // Inicializa el contexto de Web Audio API para las pistas sintetizadas originales
+    _ensureSynthAudio() {
       const AC = global.AudioContext || global.webkitAudioContext;
       if (!AC) return false;
       if (!this.ctx) {
@@ -80,10 +277,15 @@
       return true;
     }
 
+    // Ajusta el volumen (0 a 1) a la vez en MP3, Web Audio y YouTube
     setVolume(val) {
       this.volume = Math.max(0, Math.min(1, Number(val)));
+      this.htmlAudio.volume = this.volume;
       if (this.master && this.ctx && this.playing) {
         this.master.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.03);
+      }
+      if (this.ytPlayer && this.ytReady) {
+        try { this.ytPlayer.setVolume(Math.round(this.volume * 100)); } catch (_) {}
       }
       this._emit();
       return this.volume;
@@ -127,9 +329,10 @@
       src.stop(when + duration);
     }
 
+    // Genera el ritmo y acordes de cada compás según el modo (chill, gym o study)
     _scheduleBeat() {
       const t = this.getCurrentTrack();
-      if (!this.playing || !this.ctx || !t) return;
+      if (!this.playing || !this.ctx || !t || (t.sourceType && t.sourceType !== 'synth')) return;
       const now = this.ctx.currentTime;
       const notes = t.notes || [220, 261.63, 329.63];
       const beat = 60 / (t.tempo || 80);
@@ -152,19 +355,101 @@
       this.step++;
     }
 
-    play() {
-      if (!this.tracks.length) return false;
-      if (!this._ensureAudio()) return false;
+    // Detiene los tres motores de audio antes de cambiar de pista o pausar
+    _stopAllBackends() {
+      clearInterval(this.timer);
+      clearInterval(this.beatTimer);
+      this._stopYtPoller();
+      if (this.master && this.ctx) {
+        this.master.gain.cancelScheduledValues(this.ctx.currentTime);
+        this.master.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.03);
+      }
+      try { this.htmlAudio.pause(); } catch (_) {}
+      if (this.ytPlayer && this.ytReady) {
+        try { this.ytPlayer.pauseVideo(); } catch (_) {}
+      }
+    }
+
+    // Reproduce la pista activa eligiendo automáticamente el motor (MP3, YouTube o Synth)
+    async play() {
+      const t = this.getCurrentTrack();
+      if (!t) return false;
+      this.errorMessage = '';
+
+      // 1. MP3 Track (Local file Blob or Direct MP3 URL)
+      if (t.sourceType === 'mp3') {
+        this._stopAllBackends();
+        let srcUrl = t.audioUrl || '';
+        if ((t.localBlobKey || t.chunkCount > 0) && global.SoundAzarDB && global.SoundAzarDB.getAudioBlobUrl) {
+          const blobUrl = await global.SoundAzarDB.getAudioBlobUrl(t.localBlobKey || t.id, t);
+          if (blobUrl) srcUrl = blobUrl;
+        }
+        if (!srcUrl) {
+          this._emitError('El archivo MP3 local no está disponible en este navegador.');
+          return false;
+        }
+        if (this.htmlAudio.dataset.trackId !== t.id || this.htmlAudio.src !== srcUrl) {
+          this.htmlAudio.src = srcUrl;
+          this.htmlAudio.dataset.trackId = t.id;
+          this.elapsed = 0;
+        }
+        this.htmlAudio.volume = this.volume;
+        try {
+          await this.htmlAudio.play();
+          this.playing = true;
+          this._emit();
+          return true;
+        } catch (err) {
+          this.playing = false;
+          this._emitError('Pulsa de nuevo para reproducir el audio MP3.');
+          this._emit();
+          return false;
+        }
+      }
+
+      // 2. YouTube Track
+      if (t.sourceType === 'youtube' && t.youtubeId) {
+        this._stopAllBackends();
+        this.playing = true;
+        this._emit();
+
+        if (!this.ytReady || !this.ytPlayer) {
+          this.pendingYtVideoId = t.youtubeId;
+          this.pendingYtAutoPlay = true;
+          this._ensureYouTubeAPI();
+          return true;
+        }
+
+        try {
+          const currentData = this.ytPlayer.getVideoData ? this.ytPlayer.getVideoData() : null;
+          if (currentData && currentData.video_id === t.youtubeId && this.elapsed > 0) {
+            this.ytPlayer.playVideo();
+          } else {
+            this.elapsed = 0;
+            this.ytPlayer.loadVideoById(t.youtubeId);
+          }
+          this.ytPlayer.setVolume(Math.round(this.volume * 100));
+          this._startYtPoller();
+          return true;
+        } catch (_) {
+          this._emitError('Error iniciando YouTube Player.');
+          this.playing = false;
+          this._emit();
+          return false;
+        }
+      }
+
+      // 3. Original Synth Track
+      this._stopAllBackends();
+      if (!this._ensureSynthAudio()) return false;
+      this.duration = 30;
       this.playing = true;
       this.step = 0;
       if (this.master && this.ctx) {
         this.master.gain.cancelScheduledValues(this.ctx.currentTime);
         this.master.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.03);
       }
-      const t = this.getCurrentTrack();
       this._scheduleBeat();
-      clearInterval(this.beatTimer);
-      clearInterval(this.timer);
       this.beatTimer = setInterval(
         () => this._scheduleBeat(),
         Math.round(60000 / ((t && t.tempo) || 80))
@@ -181,31 +466,27 @@
       return true;
     }
 
+    // Pausa la reproducción activa y notifica a la interfaz
     pause() {
       this.playing = false;
-      clearInterval(this.timer);
-      clearInterval(this.beatTimer);
-      if (this.master && this.ctx) {
-        this.master.gain.cancelScheduledValues(this.ctx.currentTime);
-        this.master.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.035);
-      }
+      this._stopAllBackends();
       this._emit();
     }
 
     togglePlay() {
-      if (this.playing) {
-        this.pause();
-      } else {
-        this.play();
-      }
+      if (this.playing) this.pause();
+      else this.play();
     }
 
+    // Cambia a la pista indicada por índice (recorriendo la lista en orden circular)
     selectTrack(index, autoPlay = false) {
       if (!this.tracks.length) return;
       const wasPlaying = this.playing;
       this.pause();
       this.idx = ((index % this.tracks.length) + this.tracks.length) % this.tracks.length;
       this.elapsed = 0;
+      const t = this.getCurrentTrack();
+      this.duration = t && (!t.sourceType || t.sourceType === 'synth') ? 30 : 0;
       if (autoPlay || wasPlaying) {
         this.play();
       } else {
@@ -213,6 +494,7 @@
       }
     }
 
+    // Salta a la primera canción del modo elegido (chill, gym o study)
     selectMode(mode) {
       const i = this.tracks.findIndex((t) => t.mode === mode);
       if (i >= 0) this.selectTrack(i, this.playing);
@@ -226,8 +508,18 @@
       this.selectTrack(this.idx - 1, this.playing);
     }
 
+    // Adelanta o retrocede la reproducción al segundo exacto (barra de progreso)
     seek(seconds) {
-      this.elapsed = Math.max(0, Math.min(this.duration, Math.round(seconds)));
+      const t = this.getCurrentTrack();
+      const maxDur = this.duration > 0 ? this.duration : 30;
+      const targetSec = Math.max(0, Math.min(maxDur, Math.round(seconds)));
+      this.elapsed = targetSec;
+
+      if (t && t.sourceType === 'mp3') {
+        try { this.htmlAudio.currentTime = targetSec; } catch (_) {}
+      } else if (t && t.sourceType === 'youtube' && this.ytPlayer && this.ytReady) {
+        try { this.ytPlayer.seekTo(targetSec, true); } catch (_) {}
+      }
       this._emit();
     }
   }

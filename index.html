@@ -6,90 +6,17 @@
 <meta name="theme-color" content="#030712">
 <meta name="description" content="SoundAzar: aplicación de audio Android con emulador interactivo estilo Android Studio, autenticación, roles y panel de administración.">
 <title>SoundAzar — Android Kotlin Native &amp; Emulador Web</title>
-<link rel="icon" type="image/png" href="soundazar-logo.png">
+<link rel="icon" type="image/png" href="img/soundazar-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/emulator.css">
-<style>
-:root{--bg:#030712;--panel:#0b1120;--panel2:#111827;--cyan:#00e5e9;--purple:#bc13fe;--pink:#ff007f;--green:#00ff91;--muted:#aab6ca;--white:#f8fafc}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}
-body{margin:0;background:radial-gradient(ellipse at 12% 12%,#32104455,transparent 34%),radial-gradient(ellipse at 88% 26%,#003e4a44,transparent 32%),var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.65}
-a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}
-.topbar{position:sticky;top:0;z-index:30;background:#050914ed;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff14}
-nav{min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:22px}
-.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}.brand img{width:110px;height:46px;object-fit:contain;border-radius:12px;filter:drop-shadow(0 0 12px #bc13fe66)}
-.brand-name{font:900 17px Orbitron,sans-serif;letter-spacing:.5px}.brand small{display:block;color:var(--cyan);font:700 9px Inter,sans-serif;letter-spacing:1.9px;text-transform:uppercase;margin-top:3px}
-.links{display:flex;align-items:center;justify-content:flex-end;gap:clamp(8px,1.2vw,16px);flex-wrap:wrap}
-.links a{font-size:9px;font-weight:900;letter-spacing:.45px;color:#d5dbea;text-transform:uppercase;transition:.2s;white-space:nowrap}
-.links a:hover{color:var(--cyan)}.links .nav-demo{padding:9px 13px;border-radius:10px;background:linear-gradient(110deg,var(--cyan),var(--purple));color:#030712;box-shadow:0 0 18px #00e5e933}
-.links .nav-demo:hover{color:#030712;filter:brightness(1.1)}
-.menu{display:none;border:1px solid #ffffff24;background:#ffffff09;color:white;border-radius:10px;padding:9px 12px;cursor:pointer}
-.hero{padding:92px 0 76px;text-align:center;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 25% 35%,#6d19a544,transparent 42%),radial-gradient(ellipse at 76% 60%,#007f8844,transparent 42%);filter:blur(22px);pointer-events:none}
-.hero-inner{position:relative}
-.hero-logo{width:116px;height:86px;object-fit:contain;border-radius:22px;border:2px solid var(--purple);background:#0b1120;box-shadow:0 0 32px #bc13fe55;margin-bottom:20px}
-.pill{display:table;margin:0 auto 18px;border:1px solid #00e5e966;background:#00e5e90c;color:var(--cyan);border-radius:99px;padding:9px 16px;font:700 9px Orbitron,sans-serif;letter-spacing:1.4px;text-transform:uppercase;white-space:nowrap}
-.pill-content{display:inline-flex;align-items:center;justify-content:center;gap:10px}
-.live-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#00ff91;box-shadow:0 0 7px #00ff91,0 0 14px #00ff9166;animation:livePulse 1.15s ease-in-out infinite}
-@keyframes livePulse{0%,100%{transform:scale(.82);opacity:.65;box-shadow:0 0 4px #00ff91}50%{transform:scale(1.35);opacity:1;box-shadow:0 0 8px #00ff91,0 0 18px #00ff91}}
-h1,h2,h3,p{margin-top:0}.hero h1{font:900 clamp(46px,9vw,106px)/1.02 Orbitron,sans-serif;letter-spacing:-2px;margin:0 auto 14px;color:#fff}
-.gradient{background:linear-gradient(110deg,#00e5e9 0%,#7958ff 48%,#ff00a8 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
-.tagline{font:800 clamp(17px,3vw,28px) Orbitron,sans-serif;color:var(--cyan);margin:16px 0}
-.intro{max-width:760px;margin:16px auto 30px;color:#d0d9e8;font-size:clamp(14px,1.65vw,16.5px)}
-.actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 21px;border-radius:13px;font:800 10px Orbitron,sans-serif;letter-spacing:.7px;text-transform:uppercase;transition:.2s;border:1px solid transparent;cursor:pointer}
-.btn-primary{background:linear-gradient(110deg,var(--cyan),#31b8ff 48%,var(--purple));color:#020712;box-shadow:0 8px 30px #00e5e933}
-.btn-ghost{border-color:#bc13fe77;background:#ffffff08;color:white}
-.btn:hover{transform:translateY(-3px);filter:brightness(1.08)}
-section{padding:72px 0}.alt{background:#080e1bd9;border-block:1px solid #ffffff12}
-.eyebrow{text-align:center;color:var(--cyan);font:800 10px Orbitron,sans-serif;letter-spacing:2.3px;text-transform:uppercase;margin-bottom:10px}
-.section-title{text-align:center;font:800 clamp(24px,3.8vw,38px) Orbitron,sans-serif;margin-bottom:12px}
-.section-lead{text-align:center;color:var(--muted);max-width:760px;margin:0 auto 34px;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:linear-gradient(145deg,#111c30,#0a1020);border:1px solid #00e5e927;border-radius:19px;padding:24px;box-shadow:0 14px 40px #0003;transition:.22s}
-.card:hover{transform:translateY(-4px);border-color:#bc13fe77;box-shadow:0 15px 42px #bc13fe15}
-.icon{width:46px;height:46px;border-radius:14px;background:#00e5e916;border:1px solid #00e5e944;display:grid;place-items:center;font-size:22px;margin-bottom:15px;color:var(--cyan)}
-.card h3{font-size:16px;margin-bottom:8px}.card p{color:var(--muted);font-size:13px;margin:0}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{text-align:center}
-.step .icon{width:78px;height:78px;margin:0 auto 18px;border-radius:23px;font-size:34px;box-shadow:0 0 28px #00e5e91b;background:linear-gradient(145deg,#00e5e91c,#bc13fe1c)}
-.split{display:grid;gap:28px;align-items:center;justify-content:center;justify-items:center;width:100%;margin:0 auto}
-.feature-list{display:grid;gap:10px}.feature{display:flex;gap:13px;padding:15px;background:#ffffff08;border:1px solid #ffffff13;border-radius:14px}
-.tick{color:var(--green);font-weight:900}
-.team{max-width:760px;margin:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.person{text-align:center;min-height:170px;padding:24px 18px;border-radius:25px;background:#0b1120}
-.person:nth-child(1){border:1px solid #00dce966;box-shadow:0 8px 30px #00dce911}
-.person:nth-child(2){border:1px solid #bc13fe77;box-shadow:0 8px 30px #bc13fe15}
-.avatar{width:64px;height:64px;border-radius:17px;margin:0 auto 12px;display:grid;place-items:center;color:#06101b;font:900 20px Orbitron}
-.person:nth-child(1) .avatar{background:linear-gradient(135deg,#8a49ff 0%,#00e5e9 100%)}
-.person:nth-child(2) .avatar{background:linear-gradient(135deg,#ff009d 0%,#b900e9 100%)}
-.person h3{font-size:15px;margin-bottom:3px}.person p{font:700 10px Orbitron,sans-serif;letter-spacing:.3px;color:var(--cyan)}
-.person:nth-child(2) p{color:#e000ff}
-.contact{max-width:448px;margin:48px auto 0;padding:22px 20px 24px;text-align:center;border:1px solid #ffffff20;background:#0b1120;border-radius:17px;min-height:124px}
-.contact-icon{width:28px;height:28px;margin:0 auto 7px;color:var(--cyan)}
-.contact-label{display:block;color:#9aa9bf;font:700 12px Orbitron,sans-serif;letter-spacing:.3px;margin-bottom:3px}
-.contact a{color:#f8fafc;font-weight:800;font-size:13px}
-footer{padding:28px 0;text-align:center;border-top:1px solid #ffffff15;color:#8290a5;font-size:11px}
-
-@media(max-width:1050px){.links{gap:10px}.links a{font-size:8px}.brand-name{font-size:15px}}
-@media(max-width:850px){
-  nav{min-height:72px}.menu{display:block}
-  .links{display:none;position:absolute;top:72px;left:0;right:0;padding:18px 22px;background:#050914f7;border-bottom:1px solid #ffffff20;grid-template-columns:repeat(2,1fr);gap:14px}
-  .links.open{display:grid}.links a{font-size:10px}.links .nav-demo{text-align:center}
-}
-@media(max-width:650px){
-  .wrap{width:min(100% - 24px,1180px)}.hero{padding:72px 0 58px}.hero h1{letter-spacing:-1px}.hero-logo{width:78px;height:78px}
-  section{padding:52px 0}.grid,.split,.steps{grid-template-columns:1fr}.team{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .person{padding:20px 10px}.person h3{font-size:13px}.card{padding:20px}
-}
-@media(max-width:480px){.pill{font-size:7px;letter-spacing:.8px;padding:8px 11px}.pill-content{gap:7px}}
-</style>
+<link rel="stylesheet" href="css/index.css">
 </head>
 <body>
 <header class="topbar">
   <nav class="wrap">
     <a class="brand" href="#inicio">
-      <img src="soundazar-logo.png" alt="Icono SoundAzar">
+      <img src="img/soundazar-logo.png" alt="Icono SoundAzar">
       <span>
         <span class="brand-name">SOUND<span class="gradient">AZAR</span></span>
         <small>Android Kotlin Native</small>
@@ -97,7 +24,6 @@ footer{padding:28px 0;text-align:center;border-top:1px solid #ffffff15;color:#82
     </a>
     <button class="menu" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
     <div class="links" id="navLinks">
-      <a href="#emulador" class="nav-demo">📱 Emulador Android</a>
       <a href="#que-es">Qué es</a>
       <a href="#problema">Problema</a>
       <a href="#como-funciona">Cómo funciona</a>
@@ -105,7 +31,7 @@ footer{padding:28px 0;text-align:center;border-top:1px solid #ffffff15;color:#82
       <a href="#usuarios">Usuarios</a>
       <a href="#beneficios">Beneficios</a>
       <a href="#equipo">Equipo</a>
-      <a href="demo.html">Pantalla completa ↗</a>
+      <a href="movil.html">APLICACIÓN</a>
     </div>
   </nav>
 </header>
@@ -114,43 +40,33 @@ footer{padding:28px 0;text-align:center;border-top:1px solid #ffffff15;color:#82
   <section class="hero">
     <div class="wrap hero-inner">
       <span class="pill"><span class="pill-content"><span class="live-dot" aria-hidden="true"></span><span>App Android Interactiva · Auth, Roles &amp; Admin en Vivo</span></span></span>
-      <img class="hero-logo" src="soundazar-logo.png" alt="Icono de SoundAzar">
+      <img class="hero-logo" src="img/soundazar-logo.png" alt="Icono de SoundAzar">
       <h1>SOUND<span class="gradient">AZAR</span></h1>
       <p class="tagline">"Que el único límite sea tu ritmo"</p>
       <p class="intro">Prueba SoundAzar directamente desde la web como si estuvieses ejecutando el móvil en <strong>Android Studio</strong>: registro de usuarios, inicio de sesión, pantalla de bienvenida, edición de perfil, control de roles, panel de administrador y reproductor en segundo plano.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#emulador">▶ Usar Emulador Android Studio</a>
-        <a class="btn btn-ghost" href="demo.html">↗ Abrir en Pantalla Completa</a>
+        <a class="btn btn-primary" href="movil.html">▶ APLICACIÓN</a>
+        <a class="btn btn-ghost" href="#que-es">Descubrir SoundAzar</a>
       </div>
     </div>
   </section>
 
-  <!-- EMULADOR INTERACTIVO ESTILO ANDROID STUDIO -->
-  <section id="emulador" class="alt">
+  <section id="que-es" class="alt">
     <div class="wrap">
-      <p class="eyebrow">01 · Emulador Android Studio en Vivo</p>
-      <h2 class="section-title">SoundAzar en Pixel 8 Pro (API 35)</h2>
-      <p class="section-lead">Interactúa con el dispositivo virtual exactamente igual que en Android Studio: regístrate, inicia sesión, consulta tu pantalla de bienvenida, cambia tus datos, comprueba el control de roles o entra como <strong>Administrador</strong> para ver y eliminar usuarios con persistencia real en IndexedDB + LocalStorage.</p>
-      <div id="emulatorRoot"></div>
-    </div>
-  </section>
-
-  <section id="que-es">
-    <div class="wrap">
-      <p class="eyebrow">02 · Qué es</p>
+      <p class="eyebrow">01 · Qué es</p>
       <h2 class="section-title">¿Qué es SoundAzar?</h2>
-      <p class="section-lead">SoundAzar es una aplicación Android centrada en la reproducción de audio en segundo plano con gestión completa de cuentas, roles y favoritos locales</p>
+      <p class="section-lead">SoundAzar es una aplicación Android centrada en la reproducción de audio en segundo plano con gestión completa de cuentas, roles y favoritos en la nube</p>
       <div class="grid">
         <article class="card"><div class="icon">🎧</div><h3>Audio en primer plano</h3><p>Experiencia enfocada en escuchar canciones, sesiones de DJ y podcasts sin distracciones ni anuncios</p></article>
         <article class="card"><div class="icon">📱</div><h3>Entorno Android Studio</h3><p>Diseñada para Android nativo con navegación Material 3, pantalla de bienvenida, icono y paleta propia</p></article>
-        <article class="card"><div class="icon">🛡️</div><h3>Auth &amp; Administración</h3><p>Registro, acceso seguro con hash SHA-256, edición de perfil, control por roles y gestión de usuarios para admins</p></article>
+        <article class="card"><div class="icon">🛡️</div><h3>Auth &amp; Administración</h3><p>Registro, acceso con correo o Google mediante Firebase, edición de perfil, control por roles y panel admin</p></article>
       </div>
     </div>
   </section>
 
-  <section id="problema" class="alt">
+  <section id="problema">
     <div class="wrap">
-      <p class="eyebrow">03 · Problema</p>
+      <p class="eyebrow">02 · Problema</p>
       <h2 class="section-title">La música debería ser sencilla</h2>
       <p class="section-lead">Muchas experiencias de streaming reservan opciones básicas —como la reproducción en segundo plano— para planes de pago o las interrumpen con publicidad</p>
       <div class="grid">
@@ -161,74 +77,79 @@ footer{padding:28px 0;text-align:center;border-top:1px solid #ffffff15;color:#82
     </div>
   </section>
 
-  <section id="como-funciona">
+  <section id="como-funciona" class="alt">
     <div class="wrap">
-      <p class="eyebrow">04 · Cómo funciona</p>
+      <p class="eyebrow">03 · Cómo funciona</p>
       <h2 class="section-title">En tres pasos</h2>
-      <p class="section-lead">Recorrido completo implementado dentro del emulador móvil</p>
+      <p class="section-lead">Recorrido completo disponible dentro de la sección Aplicación</p>
       <div class="steps">
-        <article class="card step"><div class="icon">📝</div><h3>Regístrate o accede</h3><p>Crea tu cuenta eligiendo tu modo favorito y tipo de usuario, o accede con una cuenta existente</p></article>
+        <article class="card step"><div class="icon">📝</div><h3>Regístrate o accede</h3><p>Crea tu cuenta eligiendo tu modo favorito y tipo de usuario, o accede con tu correo o Google</p></article>
         <article class="card step"><div class="icon">✨</div><h3>Bienvenida y perfil</h3><p>Recibe tu pantalla personalizada con tu @usuario, modifica tus datos en cualquier momento y guarda favoritos</p></article>
         <article class="card step"><div class="icon">🛡️</div><h3>Escucha o administra</h3><p>Disfruta del reproductor en segundo plano o, si eres Administrador, gestiona y elimina cuentas desde el Panel Admin</p></article>
       </div>
     </div>
   </section>
 
-  <section id="funciones" class="alt">
+  <section id="funciones">
     <div class="wrap">
-      <p class="eyebrow">05 · Funciones implementadas</p>
+      <p class="eyebrow">04 · Funciones implementadas</p>
       <h2 class="section-title">Todo lo del desarrollo, funcionando</h2>
       <p class="section-lead">Módulos implementados en esta versión de SoundAzar</p>
       <div class="grid">
-        <article class="card"><div class="icon">👤</div><h3>Registro y Login</h3><p>Alta de usuarios con nombre, @usuario, email, contraseña cifrada (SHA-256), modo musical favorito y biografía</p></article>
+        <article class="card"><div class="icon">👤</div><h3>Registro y Login</h3><p>Alta de usuarios con nombre, @usuario, email, contraseña, acceso con Google, modo musical favorito y biografía</p></article>
         <article class="card"><div class="icon">🎉</div><h3>Pantalla de Bienvenida</h3><p>Banner visual propio, icono SoundAzar y saludo personalizado con el nombre de usuario y su rol</p></article>
         <article class="card"><div class="icon">✏️</div><h3>Edición de datos</h3><p>Cada usuario puede modificar su nombre, usuario, correo, modo favorito, avatar, biografía y contraseña</p></article>
-        <article class="card"><div class="icon">🔐</div><h3>Control de tipos de usuario</h3><p>Separación real entre Oyente, Creador/DJ (publica sesiones) y Administrador (acceso exclusivo al panel)</p></article>
-        <article class="card"><div class="icon">🛡️</div><h3>Panel de Administrador</h3><p>Dos administradores precargados, búsqueda, filtro por rol, cambio de rol y eliminación de usuarios con confirmación</p></article>
-        <article class="card"><div class="icon">🗄️</div><h3>Persistencia de datos</h3><p>Base de datos IndexedDB (estilo Room DB) sincronizada con LocalStorage y conector opcional para Firebase REST</p></article>
+        <article class="card"><div class="icon">🔐</div><h3>Control de tipos de usuario</h3><p>Separación real entre Oyente (usuario estándar) y Administrador (acceso exclusivo al panel de gestión)</p></article>
+        <article class="card"><div class="icon">🛡️</div><h3>Panel de Administrador</h3><p>Listado en vivo de usuarios, búsqueda, filtro por rol, cambio de rol y eliminación de cuentas con confirmación</p></article>
+        <article class="card"><div class="icon">🗄️</div><h3>Firebase Auth &amp; Firestore</h3><p>Autenticación real con Firebase Authentication y almacenamiento en la nube con Cloud Firestore</p></article>
       </div>
     </div>
   </section>
 
-  <section id="usuarios">
+  <section id="usuarios" class="alt">
     <div class="wrap">
-      <p class="eyebrow">06 · Usuarios y Roles</p>
+      <p class="eyebrow">05 · Usuarios y Roles</p>
       <h2 class="section-title">¿Para quién es?</h2>
       <p class="section-lead">SoundAzar controla los permisos según el tipo de cuenta registrada</p>
-      <div class="grid">
-        <article class="card"><div class="icon">🎵</div><h3>Oyentes</h3><p>Estudiantes, deportistas y amantes de podcasts que escuchan audio, guardan favoritos y editan su perfil</p></article>
-        <article class="card"><div class="icon">🎛️</div><h3>Creadores / DJ</h3><p>Usuarios avanzados que además pueden publicar nuevas sesiones de audio en la biblioteca local</p></article>
-        <article class="card"><div class="icon">🛡️</div><h3>Administradores</h3><p>Supervisan la comunidad, consultan el listado completo de usuarios registrados y eliminan cuentas</p></article>
+      <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;margin:auto">
+        <article class="card"><div class="icon">🎵</div><h3>Oyentes</h3><p>Estudiantes, deportistas y amantes de podcasts que escuchan audio en segundo plano, guardan favoritos y editan su perfil</p></article>
+        <article class="card"><div class="icon">🛡️</div><h3>Administradores</h3><p>Supervisan la comunidad, consultan el listado completo de usuarios registrados y eliminan cuentas desde el Panel Admin</p></article>
       </div>
     </div>
   </section>
 
-  <section id="beneficios" class="alt">
+  <section id="beneficios">
     <div class="wrap">
-      <p class="eyebrow">07 · Beneficios</p>
+      <p class="eyebrow">06 · Beneficios</p>
       <h2 class="section-title">Una experiencia más cómoda</h2>
       <div class="split">
         <div><p class="section-lead" style="text-align:left;margin:0">El objetivo de SoundAzar es unir una interfaz Android reconocible con una arquitectura limpia de autenticación, control de roles y persistencia de datos</p></div>
         <div class="feature-list">
           <div class="feature"><span class="tick">✦</span><div><b>Identidad visual completa</b><br><small>Icono oficial, imagen de bienvenida y paleta neón cian/morado sobre fondo oscuro</small></div></div>
-          <div class="feature"><span class="tick">✦</span><div><b>Simulación fiel de Android Studio</b><br><small>Botones Power, Volumen, Back, Home, Recents, Logcat en directo e Inspector de Room DB</small></div></div>
-          <div class="feature"><span class="tick">✦</span><div><b>Datos persistentes reales</b><br><small>Los usuarios creados, editados o eliminados se conservan al recargar la página o abrir Pantalla Completa</small></div></div>
+          <div class="feature"><span class="tick">✦</span><div><b>Simulación fiel de Android Studio</b><br><small>Botones Power, Volumen, Back, Home, Recents, Logcat en directo e Inspector de Firebase</small></div></div>
+          <div class="feature"><span class="tick">✦</span><div><b>Datos persistentes en la nube</b><br><small>Los usuarios creados, editados o eliminados se guardan en tiempo real en Cloud Firestore</small></div></div>
           <div class="feature"><span class="tick">✦</span><div><b>Proyecto educativo completo</b><br><small>Incluye documentación técnica del proceso y de las tecnologías utilizadas</small></div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="equipo">
+  <section id="equipo" class="alt">
     <div class="wrap">
-      <p class="eyebrow">08 · Equipo</p>
+      <p class="eyebrow">07 · Equipo</p>
       <h2 class="section-title">Las personas detrás del proyecto</h2>
       <p class="section-lead">SoundAzar está desarrollado como proyecto de desarrollo de aplicaciones Android y Web</p>
       <div class="grid team">
         <article class="card person"><div class="avatar">DE</div><h3>David Escudero Coca</h3><p>Co-desarrollador Android</p></article>
         <article class="card person"><div class="avatar">JT</div><h3>José Andrés Tarrero Méndez</h3><p>Co-desarrollador Android</p></article>
       </div>
-      <div class="contact">
+      <div class="contact" style="border-color:#00e5e944;margin-top:34px">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+        <span class="contact-label">ENTORNO ANDROID STUDIO &amp; LOGCAT</span>
+        <p style="font-size:12px;color:#9aa9bf;margin:6px 0 14px">Accede al emulador completo con controles de dispositivo y consola Logcat en directo</p>
+        <a class="btn btn-primary" href="aplicacion.html">Abrir Emulador Android Studio</a>
+      </div>
+      <div class="contact" style="margin-top:20px">
         <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
         <span class="contact-label">CONTACTO OFICIAL DEL PROYECTO</span>
         <a href="mailto:contacto@soundazar.com">contacto@soundazar.com</a>
@@ -239,23 +160,6 @@ footer{padding:28px 0;text-align:center;border-top:1px solid #ffffff15;color:#82
 
 <footer><div class="wrap">© 2026 <b>SoundAzar</b> · Android Kotlin Native · Emulador Web</div></footer>
 
-<script src="js/db.js"></script>
-<script src="js/audio.js"></script>
-<script src="js/emulator.js"></script>
-<script>
-const menuBtn = document.getElementById('menuBtn');
-const navLinks = document.getElementById('navLinks');
-menuBtn.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('open');
-  menuBtn.setAttribute('aria-expanded', String(open));
-});
-navLinks.querySelectorAll('a').forEach((a) =>
-  a.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    menuBtn.setAttribute('aria-expanded', 'false');
-  })
-);
-SoundAzarEmulator.mount(document.getElementById('emulatorRoot'), { fullscreen: false });
-</script>
+<script src="js/index.js"></script>
 </body>
 </html>

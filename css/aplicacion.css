@@ -1,0 +1,86 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: #1e1f22;
+  color: #dfe1e5;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+.studio-gate {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background:
+    radial-gradient(ellipse at 18% 18%, rgba(188, 19, 254, 0.16), transparent 42%),
+    radial-gradient(ellipse at 82% 82%, rgba(0, 229, 233, 0.14), transparent 42%),
+    #0b0f19;
+}
+.gate-card {
+  width: min(100%, 420px);
+  background: #141926;
+  border: 1px solid rgba(0, 229, 233, 0.3);
+  border-radius: 22px;
+  padding: 28px 24px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+  text-align: center;
+}
+.gate-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  margin: 0 auto 14px;
+  background: transparent;
+  border: 2px solid #bc13fe;
+  box-shadow: 0 0 24px rgba(188, 19, 254, 0.45);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.gate-icon.denied {
+  border-color: rgba(239, 68, 68, 0.75);
+  box-shadow: 0 0 24px rgba(239, 68, 68, 0.35);
+}
+.gate-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.gate-card h1 {
+  margin: 0 0 8px;
+  font-family: Orbitron, sans-serif;
+  font-size: 17px;
+  color: #ffffff;
+}
+.gate-card p {
+  margin: 0 0 18px;
+  font-size: 13px;
+  color: #9aa9c0;
+  line-height: 1.55;
+}
+.gate-form {
+  display: grid;
+  gap: 10px;
+  text-align: left;
+  margin-bottom: 12px;
+}
+.gate-actions {
+  display: grid;
+  gap: 9px;
+  margin-top: 12px;
+}
+.gate-email-chip {
+  display: inline-block;
+  max-width: 100%;
+  word-break: break-all;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 8px;
+  padding: 5px 10px;
+  margin-bottom: 14px;
+}

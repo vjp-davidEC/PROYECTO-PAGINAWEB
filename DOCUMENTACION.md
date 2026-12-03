@@ -1,99 +1,393 @@
-# Documentación del Desarrollo — SoundAzar (Emulador Android Studio Web)
+# Documentación del Desarrollo — SoundAzar
 
-**Proyecto:** SoundAzar — Reproductor de audio y gestión de usuarios  
-**Autores:** David Escudero Coca & José Andrés Tarrero Méndez  
-**Entorno:** Aplicación web interactiva con emulador móvil estilo **Android Studio (Pixel 8 Pro · API 35)**
-
----
-
-## 1. Identidad Visual de la Aplicación
-
-- **Icono de la aplicación:** `soundazar-logo.png` (favicon de la web, icono lanzador en la pantalla de inicio Android, cabecera y Splash Screen).
-- **Imagen de bienvenida:** `soundazar-welcome.jpg` (banner neón de auriculares y ondas sonoras presente en el Splash Screen, Login y Pantalla de Bienvenida).
-- **Paleta de colores oficial:**
-  - Fondo principal oscuro: `#030712`
-  - Paneles y tarjetas: `#0b1120` / `#121a2e`
-  - Cian neón (acento principal): `#00e5e9`
-  - Morado eléctrico (acento secundario): `#bc13fe`
-  - Rosa neón (destacados / rol Admin): `#ff007f`
-  - Verde neón (estado activo / rol Oyente): `#00ff91`
-  - Entorno IDE Android Studio: `#1e1f22`, `#2b2d30`, `#393b40`
+**Proyecto:** SoundAzar — Aplicación de reproducción de audio, autenticación y administración de usuarios  
+**Autores:** David Escudero Coca y José Andrés Tarrero Méndez  
+**Plataforma:** Aplicación Web interactiva con interfaz móvil (`movil.html` / `aplicacion.html`) conectada a **Firebase Authentication** y **Cloud Firestore** (`soundazar-2dam`)  
+**Fecha:** Diciembre 2026
 
 ---
 
-## 2. Tecnologías Utilizadas y Arquitectura
+## Índice
 
-| Tecnología | Uso en el proyecto |
+1. [Introducción y Objetivo del Desarrollo](#1-introducción-y-objetivo-del-desarrollo)
+2. [Identidad Visual y Diseño de la Aplicación](#2-identidad-visual-y-diseño-de-la-aplicación)
+3. [Tecnologías Utilizadas y Arquitectura del Proyecto](#3-tecnologías-utilizadas-y-arquitectura-del-proyecto)
+4. [Alta, Configuración y Conexión de los Servicios en la Nube (Firebase)](#4-alta-configuración-y-conexión-de-los-servicios-en-la-nube-firebase)
+5. [Soluciones Implementadas — Parte Usuario](#5-soluciones-implementadas--parte-usuario)
+6. [Soluciones Implementadas — Parte Administrador](#6-soluciones-implementadas--parte-administrador)
+7. [Funcionalidades de Audio y Experiencia Móvil Interactiva](#7-funcionalidades-de-audio-y-experiencia-móvil-interactiva)
+8. [Pruebas Realizadas y Evidencias (Capturas del Proceso y Ejecución)](#8-pruebas-realizadas-y-evidencias-capturas-del-proceso-y-ejecución)
+9. [Conclusiones](#9-conclusiones)
+
+---
+
+## 1. Introducción y Objetivo del Desarrollo
+
+**SoundAzar** es una aplicación centrada en la reproducción de audio en segundo plano (música por modos *Chill*, *Gym* y *Study*, sesiones MP3 y audio de YouTube) combinada con un sistema completo de gestión de cuentas y permisos.
+
+Partiendo de la base y presentación construidas en las semanas anteriores (`index.html`), en esta fase del desarrollo se ha implementado la aplicación funcional completa cumpliendo todos los requisitos planteados:
+
+- Definición e integración de la **identidad visual** propia (icono oficial, imagen de bienvenida, fondo de bloqueo y paleta cromática).
+- **Alta y conexión con servicios en la nube** (**Firebase Authentication** y **Cloud Firestore**) para la persistencia real de usuarios, perfiles, favoritos y catálogo musical.
+- **Parte Usuario:** registro con datos propios de la aplicación, inicio de sesión, pantalla de bienvenida personalizada con `@usuario`, modificación completa de datos personales (incluyendo foto de perfil) y control estricto de tipos de usuario.
+- **Parte Administrador:** soporte para varios administradores, visualización en tiempo real de todos los usuarios registrados, cambio de roles, eliminación de cuentas y administración del catálogo musical.
+
+---
+
+## 2. Identidad Visual y Diseño de la Aplicación
+
+Toda la interfaz mantiene una estética oscura moderna con acentos neón coherentes en la web principal, la pantalla de bienvenida, el reproductor y el panel de administración.
+
+### 2.1 Recursos gráficos propios (`img/`)
+
+| Recurso | Ruta en el proyecto | Uso dentro de la aplicación |
+| --- | --- | --- |
+| **Icono oficial** | `img/soundazar-logo.png` | Favicon del navegador, icono lanzador de la app en el menú móvil, barra superior, Splash Screen y portada por defecto de pistas. |
+| **Imagen de bienvenida** | `img/soundazar-welcome.jpg` | Banner principal con auriculares neón y ondas sonoras mostrado en el Splash Screen, cabecera de Login y Pantalla de Bienvenida. |
+| **Fondo de pantalla de bloqueo** | `img/android-wallpaper.jpg` | Fondo oscuro estilo Android 15 mostrado en la pantalla de bloqueo cuando no hay música activa. |
+
+### 2.2 Paleta de colores oficial
+
+| Elemento / Rol visual | Código Hex | Aplicación en la interfaz |
+| --- | --- | --- |
+| Fondo principal oscuro | `#030712` | Fondo general de la aplicación y pantallas del dispositivo. |
+| Paneles y tarjetas | `#0b1120` / `#121a2e` | Contenedores, formularios, tarjetas de perfil y biblioteca musical. |
+| Cian neón (primario) | `#00e5e9` | Botones principales, enlaces activos, estados seleccionados e iconos de navegación. |
+| Morado eléctrico (secundario) | `#bc13fe` | Degradados de botones, bordes del icono oficial y detalles visuales. |
+| Rosa neón (destacado Admin) | `#ff007f` | Etiquetas y accesos exclusivos del rol **Administrador**. |
+| Verde neón (estado activo) | `#00ff91` | Indicadores de reproducción activa e insignia del rol **Oyente**. |
+| Texto principal / secundario | `#f8fafc` / `#9aa9c0` | Jerarquía tipográfica de alto contraste sobre fondo oscuro. |
+
+### 2.3 Tipografía
+
+- **`Orbitron`:** títulos, marca *SOUNDAZAR*, reloj del dispositivo y etiquetas destacadas.
+- **`Inter`:** textos de lectura, formularios, listados y controles interactivos.
+- **`JetBrains Mono`:** consola de registro de eventos en directo (`Logcat`) e identificadores técnicos.
+
+---
+
+## 3. Tecnologías Utilizadas y Arquitectura del Proyecto
+
+### 3.1 Stack tecnológico
+
+| Tecnología | Función desempeñada en SoundAzar |
 | --- | --- |
-| **HTML5 Semántico** | Estructura de `index.html` (web principal con emulador integrado) y `demo.html` (emulador Android Studio a pantalla completa). |
-| **CSS3 (Grid, Flexbox, Variables)** | Diseño de la web (`index.html`) y hoja de estilos dedicada del emulador Android Studio (`css/emulator.css`) con marco Pixel 8 Pro, barra de estado, botones hardware, barra de navegación Android y diálogos Material Design 3. |
-| **JavaScript (Modular)** | Separación limpia de responsabilidades en tres módulos: `js/db.js` (datos y auth), `js/audio.js` (sintetizador Web Audio en segundo plano) y `js/emulator.js` (interfaz del emulador y pantallas de la app). |
-| **IndexedDB (`SoundAzarRoomDB`)** | Base de datos estructurada en el navegador (equivalente web a Room/SQLite en Android) con almacenes de objetos `users` y `tracks`. |
-| **LocalStorage (Espejo y Sesión)** | Sincronización en tiempo real entre pestañas (`index.html` ↔ `demo.html`) y respaldo de sesión activa. |
-| **SHA-256 (JS puro)** | Cifrado hash de contraseñas con sal (`SoundAzarSalt::2026::`) para no almacenar nunca claves en texto plano. |
-| **Firebase Realtime DB REST (Opcional)** | Conector configurable desde la pestaña *Room DB* del Inspector para sincronizar la base de datos en la nube mediante peticiones `PUT` JSON. |
-| **Web Audio API** | Generación de audio original en directo para los modos *Chill*, *Gym* y *Study* con simulación de reproducción en segundo plano cuando la pantalla se apaga. |
+| **HTML5** | Estructura semántica de las tres vistas web: presentación (`index.html`), aplicación móvil directa (`movil.html`) y entorno interactivo con consola de registro (`aplicacion.html`). |
+| **CSS3** | Diseño adaptable, variables CSS (`:root`), degradados neón, efecto cristal translúcido (`backdrop-filter`) y estilos del dispositivo móvil simulado. |
+| **JavaScript (ES6+ modular)** | Lógica de pantallas, navegación interna, validaciones de formularios, control de sesiones, gestión de eventos y sincronización en tiempo real con Firebase. |
+| **Firebase Authentication** | Servicio de autenticación en la nube para alta de usuarios, inicio de sesión con **Correo/Contraseña** y acceso con **Google (`GoogleAuthProvider`)**, además de persistencia de sesión y cambio de clave. |
+| **Cloud Firestore** | Base de datos NoSQL en tiempo real donde se almacenan los perfiles de usuario (`/users`), sus favoritos, su foto de perfil y el catálogo musical (`/tracks` + bloques `/chunks`). |
+| **Web Audio API, HTML5 Audio y YouTube IFrame API** | Motor de audio unificado (`js/audio.js`) que reproduce pistas sintetizadas originales, archivos MP3 desde Firestore/URL y flujos de solo audio de YouTube. |
+| **IndexedDB y LocalStorage** | Caché local en navegador para acelerar la reproducción de archivos MP3 descargados desde Firebase y respaldo offline en caso de falta de conectividad. |
+
+### 3.2 Organización de archivos y carpetas
+
+El proyecto está organizado separando los documentos HTML en la raíz y agrupando cada tipo de recurso en su propia carpeta (`img/`, `css/` y `js/`):
+
+```text
+PROYECTO-PAGINAWEB/
+├── index.html                  # Página principal de presentación de SoundAzar
+├── movil.html                  # Acceso directo a la aplicación móvil interactiva
+├── aplicacion.html             # Entorno interactivo con consola de registro (acceso restringido)
+├── DOCUMENTACION.md            # Documentación técnica del proyecto
+├── img/
+│   ├── soundazar-logo.png      # Icono oficial de la aplicación
+│   ├── soundazar-welcome.jpg   # Imagen de bienvenida
+│   └── android-wallpaper.jpg   # Fondo de pantalla de bloqueo sin música
+├── css/
+│   ├── index.css               # Estilos de la página principal
+│   ├── movil.css               # Estilos de la vista móvil directa
+│   ├── aplicacion.css          # Estilos de la puerta de acceso y vista ampliada
+│   └── emulator.css            # Estilos del dispositivo móvil, pantallas de la app y reproductor
+└── js/
+    ├── firebase-config.js      # Configuración del proyecto Firebase y correos administradores
+    ├── db.js                   # Capa de datos: Firebase Auth, Firestore, caché MP3 y validaciones
+    ├── audio.js                # Motor de reproducción (Web Audio Synth + MP3 + YouTube)
+    ├── emulator.js             # Interfaz móvil interactiva, pantallas de usuario/admin y bloqueo
+    ├── kotlin-files.js         # Visor interactivo de archivos de arquitectura del proyecto
+    ├── index.js                # Menú adaptable de la web principal
+    ├── movil.js                # Inicialización de la vista móvil directa
+    └── aplicacion.js           # Control de acceso por cuenta autorizada a la vista con consola
+```
 
 ---
 
-## 3. Servicios de Persistencia de Datos
+## 4. Alta, Configuración y Conexión de los Servicios en la Nube (Firebase)
 
-El servicio `SoundAzarDB` (`js/db.js`) gestiona toda la persistencia de usuarios, sesiones, pistas y favoritos:
+Para guardar los datos de forma persistente y compartida entre distintos dispositivos y navegadores, se han dado de alta y configurado los servicios de **Google Firebase** bajo el proyecto **`soundazar-2dam`**.
 
-1. **Inicialización (`init()`):** Abre la base de datos `SoundAzarRoomDB` en IndexedDB, sincroniza con el espejo `localStorage` y, si está vacía, carga los datos iniciales de prueba (2 administradores, 1 creador y 2 oyentes).
-2. **Inspección en tiempo real:** Desde la ventana lateral **Room DB** del emulador Android Studio se puede consultar la tabla `users` en vivo, configurar una URL de **Firebase Realtime Database** o restablecer los datos iniciales.
-3. **Logcat integrado:** Cada consulta (`INSERT`, `SELECT`, `UPDATE`, `DELETE`, `Login`, `AccessControl`) emite una línea en tiempo real en la pestaña **Logcat**.
+### 4.1 Proceso de alta paso a paso
+
+1. **Creación del proyecto en Firebase Console:**
+   - Acceso a [Firebase Console](https://console.firebase.google.com/) y creación del proyecto `soundazar-2dam`.
+   - Registro de una aplicación Web (`</>`) para obtener el objeto de configuración (`apiKey`, `authDomain`, `projectId`, `storageBucket`, `messagingSenderId`, `appId`).
+   - Copia de las credenciales en `js/firebase-config.js`.
+2. **Activación de Firebase Authentication:**
+   - En **Compilación → Authentication → Sign-in method** se habilitaron dos proveedores:
+     - **Correo electrónico y contraseña.**
+     - **Google (`GoogleAuthProvider`).**
+   - En **Authentication → Settings → Authorized domains** se autorizaron `localhost`, `127.0.0.1` (para pruebas locales) y el dominio de despliegue en GitHub Pages (`*.github.io`).
+3. **Activación de Cloud Firestore:**
+   - En **Compilación → Firestore Database** se creó la base de datos en región europea (`eur3` / `europe-southwest1`).
+   - Se publicaron reglas de seguridad específicas en el servidor para impedir escaladas de privilegios o borrados no autorizados.
+
+### 4.2 Modelo de datos en Cloud Firestore
+
+#### Colección `/users/{uid}`
+
+Cada usuario registrado tiene un documento identificado por su `uid` de Firebase Authentication:
+
+| Campo | Tipo | Descripción |
+| --- | --- | --- |
+| `id` / `uid` | `string` | Identificador único del usuario generado por Firebase Auth. |
+| `fullName` | `string` | Nombre completo del usuario. |
+| `username` / `usernameLower` | `string` | Nombre de usuario único (`@usuario`) y versión en minúsculas para búsquedas sin duplicados. |
+| `email` | `string` | Correo electrónico asociado a la cuenta. |
+| `role` | `string` | Tipo de usuario: `"user"` (*Oyente*) o `"admin"` (*Administrador*). |
+| `favoriteMode` | `string` | Modo musical favorito (`"chill"`, `"gym"`, `"study"` o `"podcast"`). |
+| `bio` | `string` | Biografía breve personal (máximo 140 caracteres). |
+| `avatarColor` | `string` | Degradado elegido para el avatar cuando no se usa foto propia. |
+| `photoURL` | `string` | Foto de perfil (imagen comprimida JPEG en Data URL o foto de Google). |
+| `favorites` | `array<string>` | Lista de IDs de canciones marcadas como favoritas (`★`). |
+| `provider` | `string` | Método de acceso (`"password"` o `"google"`). |
+| `createdAt` / `lastLogin` | `string (ISO)` | Fechas de registro y último acceso. |
+
+#### Colección `/tracks/{trackId}` y subcolección `/tracks/{trackId}/chunks/{index}`
+
+| Campo | Tipo | Descripción |
+| --- | --- | --- |
+| `id` | `string` | Identificador único de la pista (`trk_youtube_...` o `trk_mp3_...`). |
+| `title` / `sub` | `string` | Título de la canción y subtítulo descriptivo. |
+| `mode` / `category` | `string` | Modo asignado (`"chill"`, `"gym"` o `"study"`) y etiqueta de categoría. |
+| `sourceType` | `string` | Origen del audio: `"youtube"` o `"mp3"`. |
+| `youtubeId` / `audioUrl` | `string` | ID de vídeo de YouTube o URL directa de archivo MP3. |
+| `coverUrl` | `string` | Portada personalizada comprimida en JPEG Base64 o miniatura de YouTube. |
+| `chunkCount` / `mimeType` | `number` / `string` | Número de bloques de 450 KB almacenados en la subcolección `/chunks` para archivos MP3 locales (hasta 10 MB) sin superar el límite de 1 MB por documento de Firestore. |
+| `author` / `createdAt` | `string` | Administrador que publicó la canción y fecha de alta. |
+
+### 4.3 Reglas de seguridad publicadas en Firestore
+
+```javascript
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isAdminEmail() {
+      return isSignedIn() && request.auth.token.email in [
+        'descuderoc03@informatica.iesvalledeljerteplasencia.es',
+        'jatarrerom01@informatica.iesvalledeljerteplasencia.es'
+      ];
+    }
+    function isAdmin() {
+      return isAdminEmail() || (
+        isSignedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+      );
+    }
+
+    // Colección de usuarios
+    match /users/{userId} {
+      // Lectura permitida para resolver @usuario en el login y cargar perfiles
+      allow read: if true;
+      // Alta del propio perfil tras registrarse en Firebase Auth
+      allow create: if isSignedIn() && request.auth.uid == userId;
+      // El usuario solo edita sus propios datos sin poder cambiar su rol a admin;
+      // el administrador puede modificar cualquier rol
+      allow update: if isAdmin() || (
+        isSignedIn() &&
+        request.auth.uid == userId &&
+        request.resource.data.role == resource.data.role
+      );
+      // Solo un Administrador puede eliminar usuarios
+      allow delete: if isAdmin();
+    }
+
+    // Colección del catálogo musical y bloques MP3
+    match /tracks/{trackId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+
+      match /chunks/{chunkId} {
+        allow read: if true;
+        allow create, update, delete: if isAdmin();
+      }
+    }
+  }
+}
+```
+
+### 4.4 Conexión desde el código (`js/firebase-config.js` y `js/db.js`)
+
+- Se cargan los SDK oficiales de Firebase (`firebase-app-compat`, `firebase-auth-compat` y `firebase-firestore-compat`).
+- Al iniciar `SoundAzarDB.init()`, la aplicación inicializa `firebase.initializeApp(SOUNDAZAR_FIREBASE_CONFIG)`, escucha el estado de sesión con `onAuthStateChanged` y abre suscripciones en tiempo real (`onSnapshot`) sobre `/tracks` y (si el usuario es administrador) sobre `/users`.
+- Cada operación queda registrada en el historial de eventos para facilitar la depuración y verificación en pruebas.
 
 ---
 
-## 4. Funcionalidades Implementadas (Requisitos del PDF)
+## 5. Soluciones Implementadas — Parte Usuario
 
-### 4.1 Parte Usuario
+Se han cubierto íntegramente los 5 puntos solicitados para la parte de usuario:
 
-1. **Registro de usuario (`RegisterActivity`):**
-   - Recoge los datos necesarios para SoundAzar: **nombre completo**, **nombre de usuario (`@usuario`)**, **correo electrónico**, **contraseña con confirmación**, **modo musical favorito** (*Chill, Gym, Study, Podcasts*), **tipo de usuario** (*Oyente* o *Creador/DJ*) y **biografía breve**.
-   - Valida formato, longitud mínima y unicidad de `@usuario` y correo electrónico.
-2. **Acceso / Inicio de sesión (`LoginActivity`):**
-   - Permite iniciar sesión usando nombre de usuario o correo + contraseña verificada contra el hash SHA-256.
-3. **Pantalla de bienvenida con nombre de usuario (`WelcomeActivity`):**
-   - Muestra la imagen de bienvenida (`soundazar-welcome.jpg`), el avatar con iniciales, el saludo personalizado **`¡Bienvenido/a, @usuario!`**, el badge de rol, estadísticas de favoritos y accesos directos.
-4. **Modificación de datos personales (`ProfileEditActivity`):**
-   - Permite editar nombre completo, `@usuario`, correo, color del avatar, modo musical favorito, biografía, tipo de cuenta (entre *Oyente* y *Creador/DJ* para no-admins) y cambiar la contraseña.
-5. **Control de diferentes tipos de usuario (Roles):**
-   - **`user` (Oyente):** Bienvenida, reproductor, favoritos y edición de perfil. El Panel Admin permanece oculto y bloqueado por control de acceso (`AccessControl`).
-   - **`creator` (Creador / DJ):** Todo lo del oyente + módulo exclusivo **Estudio Creador** en el reproductor para publicar nuevas sesiones de audio en la biblioteca.
-   - **`admin` (Administrador):** Acceso completo + pestaña exclusiva **Admin** para listar, filtrar, cambiar roles y eliminar usuarios.
+### 5.1 Registro de usuario
 
-### 4.2 Parte Administrador
+En la pantalla de **Registro**, un nuevo usuario puede crear su cuenta introduciendo los datos estimados necesarios para personalizar su experiencia en SoundAzar:
 
-1. **Usuarios administradores precargados:**
-   - Administrador 1: `admin` / `admin123` (David Escudero Coca)
-   - Administrador 2: `jose_admin` / `admin123` (José Andrés Tarrero Méndez)
-2. **Visualización de usuarios existentes:**
-   - Panel con contadores por rol, buscador instantáneo por nombre/`@usuario`/correo y filtros (*Todos, Admins, Creadores, Oyentes*).
-3. **Eliminación de usuarios:**
-   - Botón `Eliminar` en cada usuario con diálogo de confirmación Material 3.
-   - Protecciones de seguridad: un administrador no puede eliminarse a sí mismo ni dejar el sistema sin al menos un administrador.
+- **Nombre completo** (mín. 2 caracteres).
+- **Nombre de usuario (`@usuario`)** (entre 3 y 24 caracteres alfanuméricos, `.` `_` `-`; se comprueba en Firestore que no exista otro igual mediante `usernameLower`).
+- **Correo electrónico** (validado por formato y unicidad en Firebase Auth).
+- **Contraseña y confirmación** (mín. 6 caracteres, comprobación de coincidencia).
+- **Modo musical favorito** (*Chill & Lo-Fi*, *Gym & Energía*, *Study & Focus* o *Podcasts*).
+- **Biografía breve** (opcional, hasta 140 caracteres).
+
+Al pulsar **Registrarme y Entrar**, `db.register()` crea las credenciales en Firebase Authentication, guarda el perfil completo en `/users/{uid}` asignando el rol correspondiente (por defecto `"user"` salvo que el correo pertenezca a la lista de administradores) e inicia sesión automáticamente.
+
+### 5.2 Acceso a la aplicación (Inicio de sesión)
+
+Desde la pantalla de **Login**, el usuario dispone de dos formas de acceso:
+
+1. **Correo o `@usuario` + contraseña:** si el usuario escribe un `@usuario`, el sistema consulta `/users` por `usernameLower` para localizar su correo y ejecuta `signInWithEmailAndPassword()`.
+2. **Continuar con Google:** mediante `signInWithPopup(new GoogleAuthProvider())`. Si es la primera vez que entra con Google, se genera automáticamente su documento en `/users/{uid}` con un `@usuario` único y su foto de Google.
+
+Además, si un administrador ha eliminado previamente el documento del usuario en Cloud Firestore, el sistema cierra su sesión y bloquea el acceso informando de que la cuenta fue eliminada.
+
+### 5.3 Pantalla de bienvenida personalizada
+
+Tras iniciar sesión o registrarse, la aplicación muestra la **Pantalla de Bienvenida**, que incluye:
+
+- La imagen oficial de bienvenida (`img/soundazar-welcome.jpg`).
+- El avatar o foto de perfil del usuario.
+- El saludo personalizado **`¡Bienvenido/a, @usuario!`**.
+- Insignia visual del tipo de usuario (**OYENTE** en verde o **ADMINISTRADOR** en rosa) y de su modo musical favorito.
+- Indicadores en vivo (*Favoritos*, *Pistas disponibles* y estado conectado a *Firebase*) y tarjetas de acceso directo al **Reproductor**, a **Cambiar mis datos** y (solo si es administrador) al **Panel de Administración**.
+
+### 5.4 Modificación de datos personales
+
+Desde la pestaña **Perfil** (`Mi Perfil`), cualquier usuario autenticado puede modificar sus datos y guardarlos en tiempo real en Firebase:
+
+- **Foto de perfil personalizable:** pulsando directamente sobre el avatar con el icono de cámara se puede seleccionar una imagen del dispositivo (se comprime automáticamente a JPEG 320 px para guardarse de forma ligera en `photoURL`), y eliminarla con el botón **Quitar foto** para volver a las iniciales con degradado.
+- **Color de avatar** (5 degradados seleccionables).
+- **Nombre completo, `@usuario`** (verificando que no esté ocupado por otra cuenta), **correo electrónico**, **modo musical favorito**, **biografía** y **nueva contraseña** (opcional).
+- El campo **Tipo de cuenta** se muestra en modo solo lectura para impedir que un usuario normal modifique su propio rol.
+
+### 5.5 Control de tipos de usuario
+
+SoundAzar diferencia y controla dos tipos de usuario en tres capas simultáneas (**interfaz**, **lógica en `js/db.js`** y **reglas de seguridad en Firestore**):
+
+| Funcionalidad | Oyente (`user`) | Administrador (`admin`) |
+| --- | :---: | :---: |
+| Registro, login (correo/Google) y pantalla de bienvenida | Sí | Sí |
+| Escuchar música, guardar favoritos y editar perfil/foto | Sí | Sí |
+| Acceso a la pestaña **Admin** | **Oculta y bloqueada** | **Sí** |
+| Ver el listado completo de usuarios registrados | No | **Sí** |
+| Cambiar el rol de otros usuarios (`Oyente ↔ Admin`) | No | **Sí** |
+| Eliminar cuentas de otros usuarios | No | **Sí** |
+| Añadir, modificar y eliminar canciones del catálogo | No | **Sí** |
 
 ---
 
-## 5. Emulador estilo Android Studio en la Web
+## 6. Soluciones Implementadas — Parte Administrador
 
-- **Barra superior IDE:** Controles `▶ Run 'app'`, `⟳ Restart`, `■ Stop` y selector `Pixel 8 Pro API 35`.
-- **Barra lateral del emulador (AVD):** Botón `⏻ Power` (pantalla de bloqueo Android 15 con widget multimedia en segundo plano), `🔊/🔉 Volumen` (HUD Android + volumen real Web Audio), `📷 Captura`, `◁ Back`, `○ Home` (escritorio Android con el icono SoundAzar) y `▢ Recents`.
-- **Panel Inspector:** Pestañas *Cuentas* (acceso rápido de pruebas), *Room DB* (tabla viva y conexión Firebase) y *Logcat*.
+Se han implementado los 3 requisitos obligatorios de administración y se ha ampliado con la gestión del catálogo musical:
+
+### 6.1 Existencia de uno o varios administradores
+
+- El proyecto define inicialmente **dos cuentas administradoras** en `SOUNDAZAR_ADMIN_EMAILS` (`descuderoc03@informatica.iesvalledeljerteplasencia.es` y `jatarrerom01@informatica.iesvalledeljerteplasencia.es`), que reciben automáticamente el rol `admin` al acceder por correo o Google.
+- Además, cualquier administrador puede promocionar a otros usuarios a **Administrador** o devolverlos a **Oyente** desde el propio panel, permitiendo múltiples administradores activos.
+
+### 6.2 Visualización de usuarios existentes
+
+En el **Panel de Administración → Usuarios**:
+
+- Se consultan todos los documentos de `/users` en tiempo real mediante `onSnapshot`.
+- Se muestran **contadores en directo** (*Total de usuarios*, *Administradores* y *Oyentes*).
+- Incluye **buscador instantáneo** (por nombre, `@usuario` o correo) y **filtros por rol** (*Todos*, *Admins*, *Oyentes*).
+- Cada tarjeta de usuario muestra su foto/avatar, nombre completo, `@usuario`, correo, fecha de alta y selector de rol.
+
+### 6.3 Eliminación de usuarios
+
+- Cada cuenta distinta de la del propio administrador activo incluye un botón **Eliminar**.
+- Al pulsarlo se abre un **diálogo de confirmación** antes de ejecutar `db.collection('users').doc(uid).delete()`.
+- **Protecciones implementadas:**
+  - Un administrador no puede eliminarse a sí mismo ni degradar su propio rol mientras está en sesión.
+  - El sistema impide dejar la aplicación sin ningún administrador activo.
+
+### 6.4 Gestión exclusiva del Catálogo Musical (Ampliación)
+
+En el **Panel de Administración → Catálogo Musical** (inaccesible para oyentes):
+
+- **Publicar canciones:** permite añadir nuevas pistas mediante enlace de **YouTube** o archivo **MP3** (subido en bloques a Firestore o por URL directa), eligiendo portada personalizada y modo (*Chill*, *Gym* o *Study*).
+- **Modificar canciones:** permite editar el título, el modo musical, el enlace de YouTube y cambiar o quitar la portada de cualquier pista personalizada.
+- **Eliminar canciones:** borra la pista y todos sus bloques de audio (`/chunks`) en Cloud Firestore con confirmación previa.
 
 ---
 
-## 6. Guía de Capturas para el Entregable
+## 7. Funcionalidades de Audio y Experiencia Móvil Interactiva
 
-> Añade aquí tus capturas tomadas durante la ejecución (puedes usar `Win + Shift + S` sobre el emulador en `index.html` o `demo.html`):
+Para ofrecer una aplicación realista y completa acorde a la temática de SoundAzar:
 
-1. *[Captura 1: Estructura del proyecto y código fuente (`js/db.js`, `js/emulator.js`)]*
-2. *[Captura 2: Emulador Android Studio mostrando el Splash Screen y la pantalla de Login]*
-3. *[Captura 3: Formulario de Registro de un nuevo usuario]*
-4. *[Captura 4: Pantalla de Bienvenida personalizada con el nombre de `@usuario` e imagen de bienvenida]*
-5. *[Captura 5: Edición de datos personales en la pestaña Perfil y confirmación de guardado]*
-6. *[Captura 6: Demostración de control de roles (acceso denegado como Oyente / publicación como Creador)]*
-7. *[Captura 7: Panel de Administrador mostrando el listado de usuarios y el diálogo de eliminación]*
-8. *[Captura 8: Inspector de Room DB y Logcat verificando la persistencia de datos]*
+- **Reproductor ordenado `CHILL → GYM → STUDY`:** las pistas se ordenan secuencialmente por modo (con las canciones personalizadas primero dentro de cada categoría), respetando ese mismo orden al pulsar **Siguiente** y **Anterior**.
+- **Tres fuentes de audio integradas:** archivos MP3 almacenados en Firestore, streams de solo audio de YouTube (con barra de progreso y salto automático) y pistas originales sintetizadas con Web Audio API.
+- **Favoritos sincronizados (`★`):** guardados en `/users/{uid}.favorites` con filtro `Todas` / `★ Favs`.
+- **Controles de dispositivo simulado:** pantalla de inicio, vista de apps recientes (donde cerrar la app detiene la reproducción y retira el reproductor del escritorio) y **pantalla de bloqueo**:
+  - Sin música activa: muestra el reloj sobre el fondo de pantalla de Android (`img/android-wallpaper.jpg`).
+  - Con música activa: muestra un reproductor a pantalla completa con la portada grande, barra de progreso interactiva, estrella de favorito, anterior, pausa/play, siguiente y botón aleatorio.
+
+---
+
+## 8. Pruebas Realizadas y Evidencias (Capturas del Proceso y Ejecución)
+
+### 8.1 Matriz de pruebas verificadas
+
+| N.º | Caso de prueba | Resultado esperado | Estado |
+| :-: | --- | --- | :-: |
+| 1 | Registro de nuevo usuario con todos los campos | Cuenta creada en Firebase Auth + documento creado en `/users/{uid}` con rol `user` y acceso a Bienvenida. | Correcto |
+| 2 | Registro con `@usuario` o correo ya existente | Mensaje de error claro impidiendo duplicados. | Correcto |
+| 3 | Inicio de sesión con correo/usuario y con Google | Sesión iniciada y saludo `¡Bienvenido/a, @usuario!`. | Correcto |
+| 4 | Edición de nombre, modo favorito, biografía y foto de perfil | Cambios reflejados al instante en la app y guardados en Cloud Firestore. | Correcto |
+| 5 | Acceso como Oyente | Pestaña Admin oculta; sin acceso a gestión de usuarios ni edición de canciones. | Correcto |
+| 6 | Acceso como Administrador → Ver usuarios | Listado en vivo de `/users`, contadores, buscador y filtros operativos. | Correcto |
+| 7 | Cambio de rol y eliminación de usuario por Administrador | Rol actualizado / documento eliminado en Firestore tras confirmar; bloqueo si ese usuario intenta volver a entrar. | Correcto |
+| 8 | Publicación, modificación y eliminación de canciones (Admin) | Pistas sincronizadas en `/tracks` y reproducibles en orden `CHILL → GYM → STUDY`. | Correcto |
+
+### 8.2 Capturas de pantalla para el entregable
+
+> **Instrucción para completar el documento final:** sustituye cada marcador inferior por tu captura de pantalla correspondiente (proceso de configuración en Firebase + ejecución real de la aplicación).
+
+#### A. Capturas del proceso de desarrollo y configuración de servicios
+
+1. **Captura 1 — Creación del proyecto en Firebase Console y registro de la App Web (`soundazar-2dam`).**  
+   `![Captura 1 - Proyecto Firebase](img/captura_01_firebase_proyecto.png)`
+2. **Captura 2 — Firebase Authentication con Correo/Contraseña y Google habilitados.**  
+   `![Captura 2 - Firebase Authentication](img/captura_02_firebase_auth.png)`
+3. **Captura 3 — Cloud Firestore mostrando las colecciones `users` y `tracks` y las Reglas de Seguridad publicadas.**  
+   `![Captura 3 - Firestore y Reglas](img/captura_03_firestore_reglas.png)`
+4. **Captura 4 — Estructura ordenada del proyecto (`img/`, `css/`, `js/`) y archivo `js/firebase-config.js`.**  
+   `![Captura 4 - Estructura y Config](img/captura_04_estructura_codigo.png)`
+
+#### B. Capturas de la ejecución del programa
+
+5. **Captura 5 — Web principal (`index.html`), Splash Screen con icono oficial e imagen de bienvenida.**  
+   `![Captura 5 - Web y Splash](img/captura_05_web_splash.png)`
+6. **Captura 6 — Pantalla de Registro y Pantalla de Inicio de Sesión (correo/usuario y Google).**  
+   `![Captura 6 - Registro y Login](img/captura_06_registro_login.png)`
+7. **Captura 7 — Pantalla de Bienvenida personalizada con `@usuario`, rol e imagen de bienvenida.**  
+   `![Captura 7 - Pantalla de Bienvenida](img/captura_07_bienvenida.png)`
+8. **Captura 8 — Pantalla de Perfil editando datos personales y cambiando la foto de perfil.**  
+   `![Captura 8 - Edición de Perfil y Foto](img/captura_08_perfil_foto.png)`
+9. **Captura 9 — Comparativa de roles: vista de Oyente (sin Admin) frente a vista de Administrador.**  
+   `![Captura 9 - Control de Roles](img/captura_09_control_roles.png)`
+10. **Captura 10 — Panel de Administración: listado en vivo de usuarios, cambio de rol y diálogo de eliminación.**  
+    `![Captura 10 - Panel Admin Usuarios](img/captura_10_admin_usuarios.png)`
+11. **Captura 11 — Panel de Administración: gestión del catálogo musical (subir, modificar y eliminar canciones).**  
+    `![Captura 11 - Panel Admin Catálogo](img/captura_11_admin_catalogo.png)`
+12. **Captura 12 — Reproductor musical (`CHILL → GYM → STUDY`) y pantalla de bloqueo con y sin música.**  
+    `![Captura 12 - Reproductor y Bloqueo](img/captura_12_reproductor_bloqueo.png)`
+
+---
+
+## 9. Conclusiones
+
+Con esta implementación se han cumplido todos los objetivos técnicos y funcionales establecidos para el desarrollo de **SoundAzar**: la aplicación cuenta con identidad visual propia, autenticación segura con correo y Google mediante Firebase Authentication, persistencia real en Cloud Firestore, separación estricta de permisos entre **Oyentes** y **Administradores**, edición completa de perfil con foto personalizable, gestión completa de usuarios y catálogo musical, y una experiencia móvil interactiva plenamente funcional desde el navegador.

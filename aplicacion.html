@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1e1f22">
+<title>SoundAzar — Android Studio Emulator (Pixel 8 Pro)</title>
+<link rel="icon" type="image/png" href="img/soundazar-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/emulator.css">
+<link rel="stylesheet" href="css/aplicacion.css">
+</head>
+<body>
+  <div id="studioGate" class="studio-gate">
+    <div class="gate-card" id="gateCard">
+      <div class="gate-icon">
+        <img src="img/soundazar-logo.png" alt="SoundAzar">
+      </div>
+      <h1>Verificando acceso...</h1>
+      <p>Comprobando credenciales autorizadas en Firebase.</p>
+    </div>
+  </div>
+
+  <div id="emulatorFullRoot" style="display:none"></div>
+
+  <!-- Firebase SDK (Authentication + Cloud Firestore) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/kotlin-files.js"></script>
+  <script src="js/emulator.js"></script>
+  <script src="js/aplicacion.js"></script>
+</body>
+</html>
