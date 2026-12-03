@@ -77,7 +77,7 @@ Toda la interfaz mantiene una estética oscura moderna con acentos neón coheren
 | **JavaScript (ES6+ modular)** | Lógica de pantallas, navegación interna, validaciones de formularios, control de sesiones, gestión de eventos y sincronización en tiempo real con Firebase. |
 | **Firebase Authentication** | Servicio de autenticación en la nube para alta de usuarios, inicio de sesión con **Correo/Contraseña** y acceso con **Google (`GoogleAuthProvider`)**, además de persistencia de sesión y cambio de clave. |
 | **Cloud Firestore** | Base de datos NoSQL en tiempo real donde se almacenan los perfiles de usuario (`/users`), sus favoritos, su foto de perfil y el catálogo musical (`/tracks` + bloques `/chunks`). |
-| **Web Audio API, HTML5 Audio y YouTube IFrame API** | Motor de audio unificado (`js/audio.js`) que reproduce pistas sintetizadas originales, archivos MP3 desde Firestore/URL y flujos de solo audio de YouTube. |
+| **Web Audio API, HTML5 Audio, YouTube IFrame API y Media Session API** | Motor de audio unificado (`js/audio.js`) que reproduce pistas sintetizadas originales, archivos MP3 desde Firestore/URL y flujos de solo audio de YouTube (`youtube-nocookie.com`), con compatibilidad móvil (iPhone/Android) y controles en la pantalla de bloqueo real mediante `navigator.mediaSession`. |
 | **IndexedDB y LocalStorage** | Caché local en navegador para acelerar la reproducción de archivos MP3 descargados desde Firebase y respaldo offline en caso de falta de conectividad. |
 
 ### 3.2 Organización de archivos y carpetas
@@ -335,6 +335,18 @@ Para ofrecer una aplicación realista y completa acorde a la temática de SoundA
   - Sin música activa: muestra el reloj sobre el fondo de pantalla de Android (`img/android-wallpaper.jpg`).
   - Con música activa: muestra un reproductor a pantalla completa con la portada grande, barra de progreso interactiva, estrella de favorito, anterior, pausa/play, siguiente y botón aleatorio.
 
+### 7.1 Adaptación a dispositivos móviles reales (iPhone y Android)
+
+Además del uso en escritorio, la aplicación está optimizada para ejecutarse directamente desde el navegador de un teléfono real (**iOS Safari** en iPhone y **Chrome** en Android):
+
+- **Vista móvil a pantalla completa (`movil.html`):** en pantallas de hasta `768px` la interfaz ocupa `100dvh × 100vw` (`viewport-fit=cover`) dejando un margen limpio de `2px` alrededor, sin barras de desplazamiento exteriores ni elementos sobrantes.
+- **Consulta de código en móvil (`aplicacion.html`):** en pantallas móviles se ocultan los paneles de escritorio y se muestra únicamente el explorador y visor táctil de archivos Kotlin (`.kt`) y Gradle (`build.gradle.kts`).
+- **Audio real en iPhone y Android (`js/audio.js`):**
+  - Desbloqueo síncrono de `AudioContext` y `<audio>` en el primer toque para cumplir las políticas de reproducción de iOS Safari y Android Chrome.
+  - Atributo `playsinline` en `<audio>` y precarga de la API de YouTube (`youtube-nocookie.com`) en un contenedor invisible de `200×200` dentro del viewport.
+  - Integración con **`navigator.mediaSession`** para mostrar título, artista, portada y botones *Play/Pausa/Anterior/Siguiente* en la pantalla de bloqueo y centro de control reales del teléfono.
+- **Código comentado:** todos los archivos dentro de `js/` incluyen comentarios breves en español explicando cada módulo y función principal para facilitar su mantenimiento y exposición técnica.
+
 ---
 
 ## 8. Pruebas Realizadas y Evidencias (Capturas del Proceso y Ejecución)
@@ -351,6 +363,7 @@ Para ofrecer una aplicación realista y completa acorde a la temática de SoundA
 | 6 | Acceso como Administrador → Ver usuarios | Listado en vivo de `/users`, contadores, buscador y filtros operativos. | Correcto |
 | 7 | Cambio de rol y eliminación de usuario por Administrador | Rol actualizado / documento eliminado en Firestore tras confirmar; bloqueo si ese usuario intenta volver a entrar. | Correcto |
 | 8 | Publicación, modificación y eliminación de canciones (Admin) | Pistas sincronizadas en `/tracks` y reproducibles en orden `CHILL → GYM → STUDY`. | Correcto |
+| 9 | Uso y reproducción en móvil real (iPhone y Android) | `movil.html` a pantalla completa (margen `2px`), audio funcional con `Media Session` y `aplicacion.html` mostrando solo archivos Kotlin y Gradle. | Correcto |
 
 ### 8.2 Capturas de pantalla para el entregable
 

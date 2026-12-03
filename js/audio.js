@@ -18,11 +18,16 @@
       this.timer = null;
       this.beatTimer = null;
 
-      // HTML5 MP3 audio element
+      // HTML5 MP3 audio element (playsinline obligatorio para iPhone Safari)
       this.htmlAudio = new Audio();
-      this.htmlAudio.preload = 'metadata';
-      this.htmlAudio.crossOrigin = 'anonymous';
+      this.htmlAudio.preload = 'auto';
+      this.htmlAudio.playsInline = true;
+      this.htmlAudio.setAttribute('playsinline', '');
+      this.htmlAudio.setAttribute('webkit-playsinline', '');
+      this._mobileUnlocked = false;
       this._bindHtmlAudioEvents();
+      this._bindMobileUnlock();
+      this._initMediaSession();
 
       // YouTube IFrame API state
       this.ytPlayer = null;
@@ -73,11 +78,97 @@
 
       this.htmlAudio.addEventListener('error', () => {
         const t = this.getCurrentTrack();
-        if (!t || t.sourceType !== 'mp3') return;
+        if (!t || t.sourceType !== 'mp3' || !this.playing) return;
         this.playing = false;
         this._emitError('No se pudo reproducir el archivo/URL MP3. Verifica que el enlace sea válido.');
         this._emit();
       });
+    }
+
+    // Desbloquea AudioContext y HTML5 <audio> en el primer toque para iPhone (iOS Safari) y Android
+    _bindMobileUnlock() {
+      const unlockOnce = () => {
+        this._unlockMobileAudio();
+        global.removeEventListener('touchstart', unlockOnce, true);
+        global.removeEventListener('pointerdown', unlockOnce, true);
+        global.removeEventListener('click', unlockOnce, true);
+      };
+      global.addEventListener('touchstart', unlockOnce, { capture: true, passive: true });
+      global.addEventListener('pointerdown', unlockOnce, { capture: true, passive: true });
+      global.addEventListener('click', unlockOnce, { capture: true, passive: true });
+    }
+
+    // Ejecuta desbloqueo síncrono dentro del gesto del usuario para que los await posteriores suenen en iOS
+    _unlockMobileAudio() {
+      try {
+        const AC = global.AudioContext || global.webkitAudioContext;
+        if (AC) {
+          if (!this.ctx) {
+            this.ctx = new AC();
+            this.master = this.ctx.createGain();
+            this.master.gain.value = this.volume;
+            this.master.connect(this.ctx.destination);
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          const silent = this.ctx.createBuffer(1, 1, 22050);
+          const src = this.ctx.createBufferSource();
+          src.buffer = silent;
+          src.connect(this.ctx.destination);
+          src.start(0);
+        }
+      } catch (_) {}
+
+      if (!this._mobileUnlocked) {
+        this._mobileUnlocked = true;
+        try {
+          if (!this.htmlAudio.src) {
+            // WAV silencioso mínimo de 44 bytes para habilitar reproducción tras promesas en iOS Safari
+            this.htmlAudio.src =
+              'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+            const p = this.htmlAudio.play();
+            if (p && typeof p.then === 'function') {
+              p.then(() => {
+                if (!this.playing) this.htmlAudio.pause();
+              }).catch(() => {});
+            }
+          }
+        } catch (_) {}
+      }
+    }
+
+    // Registra controles multimedia nativos en la pantalla de bloqueo de iPhone y Android
+    _initMediaSession() {
+      if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
+      try {
+        navigator.mediaSession.setActionHandler('play', () => this.play());
+        navigator.mediaSession.setActionHandler('pause', () => this.pause());
+        navigator.mediaSession.setActionHandler('previoustrack', () => this.prev());
+        navigator.mediaSession.setActionHandler('nexttrack', () => this.next(true));
+        navigator.mediaSession.setActionHandler('seekto', (details) => {
+          if (details && typeof details.seekTime === 'number') this.seek(details.seekTime);
+        });
+      } catch (_) {}
+    }
+
+    // Actualiza título, artista y portada en la pantalla de bloqueo real del móvil
+    _syncMediaSession() {
+      if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
+      const t = this.getCurrentTrack();
+      if (!t) return;
+      try {
+        navigator.mediaSession.playbackState = this.playing ? 'playing' : 'paused';
+        if (typeof global.MediaMetadata === 'function') {
+          const cover = t.coverUrl || 'img/soundazar-logo.png';
+          navigator.mediaSession.metadata = new global.MediaMetadata({
+            title: t.title || 'SoundAzar',
+            artist: (t.sub && t.sub.split('•')[0].trim()) || 'SoundAzar',
+            album: t.category || 'SoundAzar',
+            artwork: [{ src: cover, sizes: '320x320', type: 'image/jpeg' }]
+          });
+        }
+      } catch (_) {}
     }
 
     // Carga de forma diferida la API de YouTube IFrame en un contenedor oculto de solo audio
@@ -95,7 +186,7 @@
             host = document.createElement('div');
             host.id = 'sa-yt-hidden-host';
             host.style.cssText =
-              'position:fixed;width:2px;height:2px;left:-9999px;top:-9999px;opacity:0.01;pointer-events:none;overflow:hidden;';
+              'position:fixed;width:200px;height:200px;right:0;bottom:0;opacity:0.001;pointer-events:none;overflow:hidden;z-index:-1;';
             const inner = document.createElement('div');
             inner.id = 'sa-yt-player-frame';
             host.appendChild(inner);
@@ -103,13 +194,17 @@
           }
 
           this.ytPlayer = new global.YT.Player('sa-yt-player-frame', {
-            height: '2',
-            width: '2',
+            host: 'https://www.youtube-nocookie.com',
+            height: '200',
+            width: '200',
             playerVars: {
               autoplay: 0,
               controls: 0,
               disablekb: 1,
               fs: 0,
+              rel: 0,
+              modestbranding: 1,
+              iv_load_policy: 3,
               playsinline: 1,
               origin: global.location && global.location.origin && global.location.origin !== 'null'
                 ? global.location.origin
@@ -215,6 +310,10 @@
       } else if (this.idx >= this.tracks.length) {
         this.idx = 0;
       }
+      // Precarga la API de YouTube si hay enlaces YT para que en iPhone/Android suene al primer toque
+      if (this.tracks.some((t) => t.sourceType === 'youtube')) {
+        this._ensureYouTubeAPI();
+      }
       this._emit();
     }
 
@@ -240,6 +339,7 @@
     }
 
     _emit() {
+      this._syncMediaSession();
       const snapshot = this.getState();
       this.listeners.forEach((fn) => {
         try { fn(snapshot); } catch (_) {}
@@ -375,6 +475,7 @@
       const t = this.getCurrentTrack();
       if (!t) return false;
       this.errorMessage = '';
+      this._unlockMobileAudio();
 
       // 1. MP3 Track (Local file Blob or Direct MP3 URL)
       if (t.sourceType === 'mp3') {

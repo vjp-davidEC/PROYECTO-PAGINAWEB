@@ -199,10 +199,11 @@
       this.kotlinFiles = Array.isArray(global.SOUNDAZAR_KOTLIN_FILES) ? global.SOUNDAZAR_KOTLIN_FILES : [];
       this.openKotlinTabs = [];
       this.activeKotlinFile = null;
+      const isMobileScreen = typeof global.innerWidth === 'number' && global.innerWidth <= 768;
       this.treeExpanded = {
         app: true,
-        java: false,
-        gradle: false,
+        java: isMobileScreen,
+        gradle: isMobileScreen,
         tools: false
       };
 
