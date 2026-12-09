@@ -365,39 +365,75 @@ Además del uso en escritorio, la aplicación está optimizada para ejecutarse d
 | 8 | Publicación, modificación y eliminación de canciones (Admin) | Pistas sincronizadas en `/tracks` y reproducibles en orden `CHILL → GYM → STUDY`. | Correcto |
 | 9 | Uso y reproducción en móvil real (iPhone y Android) | `movil.html` a pantalla completa (margen `2px`), audio funcional con `Media Session` y `aplicacion.html` mostrando solo archivos Kotlin y Gradle. | Correcto |
 
-### 8.2 Capturas de pantalla para el entregable
-
-> **Instrucción para completar el documento final:** sustituye cada marcador inferior por tu captura de pantalla correspondiente (proceso de configuración en Firebase + ejecución real de la aplicación).
+### 8.2 Capturas de pantalla del proceso y ejecución
 
 #### A. Capturas del proceso de desarrollo y configuración de servicios
 
-1. **Captura 1 — Creación del proyecto en Firebase Console y registro de la App Web (`soundazar-2dam`).**  
-   `![Captura 1 - Proyecto Firebase](img/captura_01_firebase_proyecto.png)`
-2. **Captura 2 — Firebase Authentication con Correo/Contraseña y Google habilitados.**  
-   `![Captura 2 - Firebase Authentication](img/captura_02_firebase_auth.png)`
-3. **Captura 3 — Cloud Firestore mostrando las colecciones `users` y `tracks` y las Reglas de Seguridad publicadas.**  
-   `![Captura 3 - Firestore y Reglas](img/captura_03_firestore_reglas.png)`
-4. **Captura 4 — Estructura ordenada del proyecto (`img/`, `css/`, `js/`) y archivo `js/firebase-config.js`.**  
-   `![Captura 4 - Estructura y Config](img/captura_04_estructura_codigo.png)`
+1. **Captura 1 — Proyecto `SoundAzar` y registro de apps en Firebase Console.**
+
+![Captura 1 - Proyecto Firebase](img_entregables/01_firebase_proyecto.png)
+
+2. **Captura 2 — Firebase Authentication con Correo/Contraseña y Google habilitados.**
+
+![Captura 2 - Firebase Authentication](img_entregables/02_firebase_auth.png)
+
+3. **Captura 3 — Cloud Firestore mostrando las colecciones `tracks`, `users` y la subcolección `chunks` en región `eur3`.**
+
+![Captura 3 - Colecciones de Cloud Firestore](img_entregables/03_firestore_colecciones.png)
+
+4. **Captura 4 — Estructura ordenada del proyecto (`css/`, `img/`, `img_entregables/`, `js/` y archivos HTML).**
+
+![Captura 4 - Estructura del proyecto](img_entregables/04_estructura_proyecto.png)
 
 #### B. Capturas de la ejecución del programa
 
-5. **Captura 5 — Web principal (`index.html`), Splash Screen con icono oficial e imagen de bienvenida.**  
-   `![Captura 5 - Web y Splash](img/captura_05_web_splash.png)`
-6. **Captura 6 — Pantalla de Registro y Pantalla de Inicio de Sesión (correo/usuario y Google).**  
-   `![Captura 6 - Registro y Login](img/captura_06_registro_login.png)`
-7. **Captura 7 — Pantalla de Bienvenida personalizada con `@usuario`, rol e imagen de bienvenida.**  
-   `![Captura 7 - Pantalla de Bienvenida](img/captura_07_bienvenida.png)`
-8. **Captura 8 — Pantalla de Perfil editando datos personales y cambiando la foto de perfil.**  
-   `![Captura 8 - Edición de Perfil y Foto](img/captura_08_perfil_foto.png)`
-9. **Captura 9 — Comparativa de roles: vista de Oyente (sin Admin) frente a vista de Administrador.**  
-   `![Captura 9 - Control de Roles](img/captura_09_control_roles.png)`
-10. **Captura 10 — Panel de Administración: listado en vivo de usuarios, cambio de rol y diálogo de eliminación.**  
-    `![Captura 10 - Panel Admin Usuarios](img/captura_10_admin_usuarios.png)`
-11. **Captura 11 — Panel de Administración: gestión del catálogo musical (subir, modificar y eliminar canciones).**  
-    `![Captura 11 - Panel Admin Catálogo](img/captura_11_admin_catalogo.png)`
-12. **Captura 12 — Reproductor musical (`CHILL → GYM → STUDY`) y pantalla de bloqueo con y sin música.**  
-    `![Captura 12 - Reproductor y Bloqueo](img/captura_12_reproductor_bloqueo.png)`
+5. **Captura 5 — Web principal (`index.html`) con icono oficial, paleta neón y acceso a la aplicación.**
+
+![Captura 5 - Web principal](img_entregables/05_web_principal.png)
+
+6. **Captura 6 — Pantalla de Inicio de Sesión con correo/`@usuario`, contraseña y acceso con Google.**
+
+![Captura 6 - Inicio de Sesión](img_entregables/06_inicio_sesion.png)
+
+7. **Captura 7 — Pantalla de Bienvenida personalizada tras iniciar sesión con Google como Administrador (`@descuderoc03`).**
+
+![Captura 7 - Bienvenida con Google Admin](img_entregables/07_bienvenida_google_admin.png)
+
+8. **Captura 8 — Pantalla de Perfil editando datos personales, foto de perfil y confirmación de guardado en Firebase.**
+
+![Captura 8 - Edición de Perfil](img_entregables/08_perfil_editar_datos.png)
+
+9. **Captura 9 — Vista de Administrador actualizada (4 pestañas incluyendo `Admin` y tarjeta de acceso al Panel de Administración).**
+
+![Captura 9 - Bienvenida Administrador](img_entregables/09_bienvenida_admin_actualizada.png)
+
+10. **Captura 10 — Control de roles: registro y bienvenida de usuario Oyente (`@elvis_gomezz`), sin acceso a la pestaña ni al panel `Admin`.**
+
+![Captura 10 - Bienvenida Oyente tras registro](img_entregables/10_bienvenida_oyente_registro.png)
+
+11. **Captura 11 — Panel de Administración: listado en vivo de usuarios registrados, contadores, buscador, filtros y selector de rol.**
+
+![Captura 11 - Panel Admin Listado de Usuarios](img_entregables/11_admin_listado_usuarios.png)
+
+12. **Captura 12 — Panel de Administración tras eliminar al usuario `@elvis_gomezz` con actualización inmediata de contadores y listado.**
+
+![Captura 12 - Panel Admin Usuario Eliminado](img_entregables/12_admin_usuario_eliminado.png)
+
+13. **Captura 13 — Panel de Administración: gestión del Catálogo Musical (publicación YouTube/MP3, edición y borrado).**
+
+![Captura 13 - Panel Admin Catálogo Musical](img_entregables/13_admin_catalogo_musical.png)
+
+14. **Captura 14 — Reproductor musical en modo GYM y biblioteca ordenada por categorías.**
+
+![Captura 14 - Reproductor Modo Gym](img_entregables/14_reproductor_gym.png)
+
+15. **Captura 15 — Reproductor musical en modo CHILL reproduciendo pista MP3 desde Firebase con favorito activo (`★`).**
+
+![Captura 15 - Reproductor Activo](img_entregables/15_reproductor_chill_activo.png)
+
+16. **Captura 16 — Pantalla de bloqueo del dispositivo con reproductor a pantalla completa, portada y controles multimedia.**
+
+![Captura 16 - Pantalla de Bloqueo](img_entregables/16_pantalla_bloqueo_reproductor.png)
 
 ---
 
