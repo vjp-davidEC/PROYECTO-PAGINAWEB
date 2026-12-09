@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sa_bg">#030712</color>
+    <color name="sa_panel">#0B1120</color>
+    <color name="sa_card">#121A2E</color>
+    <color name="sa_cyan">#00E5E9</color>
+    <color name="sa_purple">#BC13FE</color>
+    <color name="sa_pink">#FF007F</color>
+    <color name="sa_green">#00FF91</color>
+    <color name="sa_text">#F8FAFC</color>
+    <color name="sa_muted">#9AA9C0</color>
+    <color name="sa_border">#24324D</color>
+    <color name="sa_danger">#EF4444</color>
+    <color name="sa_gold">#FACC15</color>
+    <color name="sa_admin_bg">#2EFF007F</color>
+    <color name="sa_user_bg">#2400FF91</color>
+    <color name="sa_cyan_soft">#2200E5E9</color>
+</resources>

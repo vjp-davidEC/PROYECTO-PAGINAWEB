@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "182840823659",
+    "project_id": "soundazar-2dam",
+    "storage_bucket": "soundazar-2dam.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:182840823659:android:0ca6063ad6e6adc908462e",
+        "android_client_info": {
+          "package_name": "com.soundazar.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "182840823659-flh2hat8uueipkl8maunbpt3o2nkohnm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD7BrvfRwmgKFVuUJHOQCNQ1U6p85_I8NY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "182840823659-flh2hat8uueipkl8maunbpt3o2nkohnm.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
