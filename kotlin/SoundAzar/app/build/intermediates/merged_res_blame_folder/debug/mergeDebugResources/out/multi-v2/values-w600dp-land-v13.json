@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.soundazar.app-mergeDebugResources-49:/values-w600dp-land-v13/values-w600dp-land-v13.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\DAVID\\.gradle\\caches\\transforms-4\\cf4ca7f1f10e4417b28f9e4342ac9b34\\transformed\\material-1.12.0\\res\\values-w600dp-land-v13\\values-w600dp-land-v13.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "54",
+                        "endOffsets": "105"
+                    }
+                }
+            ]
+        }
+    ]
+}

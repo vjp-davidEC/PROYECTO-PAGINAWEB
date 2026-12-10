@@ -1,0 +1,1 @@
+-keep class com.soundazar.app.data.model.** { *; }

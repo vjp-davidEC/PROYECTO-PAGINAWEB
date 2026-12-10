@@ -1,0 +1,134 @@
+[
+    {
+        "merged": "com.soundazar.app-debug-51:/drawable_ic_next.xml.flat",
+        "source": "com.soundazar.app-main-53:/drawable/ic_next.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/drawable_ic_prev.xml.flat",
+        "source": "com.soundazar.app-main-53:/drawable/ic_prev.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/color_bottom_nav_color.xml.flat",
+        "source": "com.soundazar.app-main-53:/color/bottom_nav_color.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/layout_activity_splash.xml.flat",
+        "source": "com.soundazar.app-main-53:/layout/activity_splash.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/drawable_bg_card.xml.flat",
+        "source": "com.soundazar.app-main-53:/drawable/bg_card.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/drawable_ic_pause.xml.flat",
+        "source": "com.soundazar.app-main-53:/drawable/ic_pause.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/drawable_ic_home.xml.flat",
+        "source": "com.soundazar.app-main-53:/drawable/ic_home.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/layout_fragment_profile.xml.flat",
+        "source": "com.soundazar.app-main-53:/layout/fragment_profile.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/layout_fragment_player.xml.flat",
+        "source": "com.soundazar.app-main-53:/layout/fragment_player.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/layout_activity_login.xml.flat",
+        "source": "com.soundazar.app-main-53:/layout/activity_login.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/layout_dialog_edit_track.xml.flat",
+        "source": "com.soundazar.app-main-53:/layout/dialog_edit_track.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/menu_bottom_nav_menu.xml.flat",
+        "source": "com.soundazar.app-main-53:/menu/bottom_nav_menu.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/layout_item_spinner_dark.xml.flat",
+        "source": "com.soundazar.app-main-53:/layout/item_spinner_dark.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/layout_activity_main.xml.flat",
+        "source": "com.soundazar.app-main-53:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/drawable_bg_avatar_circle.xml.flat",
+        "source": "com.soundazar.app-main-53:/drawable/bg_avatar_circle.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/drawable_ic_music.xml.flat",
+        "source": "com.soundazar.app-main-53:/drawable/ic_music.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/layout_fragment_admin.xml.flat",
+        "source": "com.soundazar.app-main-53:/layout/fragment_admin.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/drawable_bg_badge_user.xml.flat",
+        "source": "com.soundazar.app-main-53:/drawable/bg_badge_user.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/drawable_ic_shuffle.xml.flat",
+        "source": "com.soundazar.app-main-53:/drawable/ic_shuffle.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/layout_activity_register.xml.flat",
+        "source": "com.soundazar.app-main-53:/layout/activity_register.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/drawable_ic_admin.xml.flat",
+        "source": "com.soundazar.app-main-53:/drawable/ic_admin.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/drawable_soundazar_welcome.jpg.flat",
+        "source": "com.soundazar.app-main-53:/drawable/soundazar_welcome.jpg"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/drawable_soundazar_logo.png.flat",
+        "source": "com.soundazar.app-main-53:/drawable/soundazar_logo.png"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/layout_item_track.xml.flat",
+        "source": "com.soundazar.app-main-53:/layout/item_track.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/drawable_ic_person.xml.flat",
+        "source": "com.soundazar.app-main-53:/drawable/ic_person.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/layout_item_user_admin.xml.flat",
+        "source": "com.soundazar.app-main-53:/layout/item_user_admin.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/drawable_bg_player_cover_glow.xml.flat",
+        "source": "com.soundazar.app-main-53:/drawable/bg_player_cover_glow.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/drawable_ic_star_filled.xml.flat",
+        "source": "com.soundazar.app-main-53:/drawable/ic_star_filled.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/drawable_ic_star_outline.xml.flat",
+        "source": "com.soundazar.app-main-53:/drawable/ic_star_outline.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/drawable_ic_play.xml.flat",
+        "source": "com.soundazar.app-main-53:/drawable/ic_play.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/drawable_bg_badge_admin.xml.flat",
+        "source": "com.soundazar.app-main-53:/drawable/bg_badge_admin.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/layout_fragment_welcome.xml.flat",
+        "source": "com.soundazar.app-main-53:/layout/fragment_welcome.xml"
+    },
+    {
+        "merged": "com.soundazar.app-debug-51:/drawable_bg_button_primary.xml.flat",
+        "source": "com.soundazar.app-main-53:/drawable/bg_button_primary.xml"
+    }
+]

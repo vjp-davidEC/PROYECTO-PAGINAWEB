@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="default_web_client_id" translatable="false">182840823659-flh2hat8uueipkl8maunbpt3o2nkohnm.apps.googleusercontent.com</string>
+    <string name="gcm_defaultSenderId" translatable="false">182840823659</string>
+    <string name="google_api_key" translatable="false">AIzaSyD7BrvfRwmgKFVuUJHOQCNQ1U6p85_I8NY</string>
+    <string name="google_app_id" translatable="false">1:182840823659:android:0ca6063ad6e6adc908462e</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyD7BrvfRwmgKFVuUJHOQCNQ1U6p85_I8NY</string>
+    <string name="google_storage_bucket" translatable="false">soundazar-2dam.firebasestorage.app</string>
+    <string name="project_id" translatable="false">soundazar-2dam</string>
+</resources>

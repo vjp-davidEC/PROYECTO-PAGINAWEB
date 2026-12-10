@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sa_admin_bg">#2EFF007F</color>
+    <color name="sa_bg">#030712</color>
+    <color name="sa_border">#24324D</color>
+    <color name="sa_card">#121A2E</color>
+    <color name="sa_cyan">#00E5E9</color>
+    <color name="sa_cyan_soft">#2200E5E9</color>
+    <color name="sa_danger">#EF4444</color>
+    <color name="sa_gold">#FACC15</color>
+    <color name="sa_green">#00FF91</color>
+    <color name="sa_muted">#9AA9C0</color>
+    <color name="sa_panel">#0B1120</color>
+    <color name="sa_pink">#FF007F</color>
+    <color name="sa_purple">#BC13FE</color>
+    <color name="sa_text">#F8FAFC</color>
+    <color name="sa_user_bg">#2400FF91</color>
+    <string name="app_name">SoundAzar</string>
+    <string name="btn_go_register">¿No tienes cuenta? Regístrate</string>
+    <string name="btn_google">Continuar con Google</string>
+    <string name="btn_login">Iniciar Sesión</string>
+    <string name="btn_logout">Cerrar sesión</string>
+    <string name="btn_register">Registrarme y Entrar</string>
+    <string name="btn_save">Guardar cambios</string>
+    <string name="default_web_client_id" translatable="false">182840823659-flh2hat8uueipkl8maunbpt3o2nkohnm.apps.googleusercontent.com</string>
+    <string name="gcm_defaultSenderId" translatable="false">182840823659</string>
+    <string name="google_api_key" translatable="false">AIzaSyD7BrvfRwmgKFVuUJHOQCNQ1U6p85_I8NY</string>
+    <string name="google_app_id" translatable="false">1:182840823659:android:0ca6063ad6e6adc908462e</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyD7BrvfRwmgKFVuUJHOQCNQ1U6p85_I8NY</string>
+    <string name="google_storage_bucket" translatable="false">soundazar-2dam.firebasestorage.app</string>
+    <string name="login_subtitle">Acceso de usuarios y administradores</string>
+    <string name="project_id" translatable="false">soundazar-2dam</string>
+    <string name="tagline">"Que el único límite sea tu ritmo"</string>
+    <style name="Theme.SoundAzar" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/sa_cyan</item>
+        <item name="colorOnPrimary">@color/sa_bg</item>
+        <item name="colorSecondary">@color/sa_purple</item>
+        <item name="colorOnSecondary">@color/sa_text</item>
+        <item name="colorSurface">@color/sa_panel</item>
+        <item name="colorOnSurface">@color/sa_text</item>
+        <item name="android:colorBackground">@color/sa_bg</item>
+        <item name="android:statusBarColor">@color/sa_bg</item>
+        <item name="android:navigationBarColor">@color/sa_panel</item>
+    </style>
+</resources>

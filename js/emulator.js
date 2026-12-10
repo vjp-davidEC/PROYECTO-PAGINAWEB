@@ -1174,7 +1174,7 @@
         const renderFileBtn = (f) => `
           <button type="button" class="as-tree-file ${currentFile && f.id === currentFile.id ? 'active' : ''}" data-action="select-kt-file" data-file="${esc(f.id)}" title="${esc(f.id)}">
             <span class="kt-badge ${f.folder === 'gradle' ? 'gradle' : ''}">${f.folder === 'gradle' ? 'G' : 'K'}</span>
-            <span>${esc(f.id)}</span>
+            <span>${esc(f.label || f.id)}</span>
           </button>
         `;
         const te = this.treeExpanded;
@@ -1220,7 +1220,7 @@
             (f) => `
               <div class="as-editor-tab ${currentFile && f.id === currentFile.id ? 'active' : ''}" role="tab" data-action="select-kt-file" data-file="${esc(f.id)}">
                 <span class="kt-badge ${f.folder === 'gradle' ? 'gradle' : ''}">${f.folder === 'gradle' ? 'G' : 'K'}</span>
-                <span>${esc(f.id)}</span>
+                <span>${esc(f.label || f.id)}</span>
                 <button type="button" class="as-tab-close" data-action="close-kt-tab" data-file="${esc(f.id)}" title="Cerrar ${esc(f.id)}" aria-label="Cerrar ${esc(f.id)}">${ICONS.close}</button>
               </div>
             `
@@ -1241,10 +1241,11 @@
       }
 
       if (this.refs.editorPath) {
-        const pathLabel =
+        const pathLabel = currentFile.pathLabel || (
           currentFile.folder === 'gradle'
-            ? 'SoundAzar › app › build.gradle.kts'
-            : 'app › src › main › java › com.soundazar.app › ' + currentFile.folder.replace(/\//g, ' › ') + ' › ' + currentFile.id;
+            ? 'SoundAzar › ' + currentFile.id.replace(/\//g, ' › ')
+            : 'app › src › main › java › com.soundazar.app › ' + currentFile.folder.replace(/\//g, ' › ') + ' › ' + currentFile.id
+        );
         this.refs.editorPath.textContent = pathLabel;
       }
 
