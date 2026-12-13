@@ -1,0 +1,372 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.soundazar.app"
+4    android:versionCode="1"
+5    android:versionName="1.0.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:4:5-67
+11-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:4:22-64
+12    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+12-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:5:5-75
+12-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:5:22-72
+13    <uses-permission
+13-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:6:5-107
+14        android:name="android.permission.READ_EXTERNAL_STORAGE"
+14-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:6:22-77
+15        android:maxSdkVersion="32" />
+15-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:6:78-104
+16    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+16-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:7:5-79
+16-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:7:22-76
+17    <uses-permission android:name="android.permission.WAKE_LOCK" />
+17-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:8:5-68
+17-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:8:22-65
+18    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+18-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:9:5-77
+18-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:9:22-74
+19    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
+19-->[com.google.android.recaptcha:recaptcha:18.6.1] C:\Users\DAVID\.gradle\caches\transforms-4\346af393fec12aed50950824289c263f\transformed\recaptcha-18.6.1\AndroidManifest.xml:9:5-98
+19-->[com.google.android.recaptcha:recaptcha:18.6.1] C:\Users\DAVID\.gradle\caches\transforms-4\346af393fec12aed50950824289c263f\transformed\recaptcha-18.6.1\AndroidManifest.xml:9:22-95
+20
+21    <permission
+21-->[androidx.core:core:1.13.1] C:\Users\DAVID\.gradle\caches\transforms-4\07e8acce77cedc48876c1fd2862257bb\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+22        android:name="com.soundazar.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+22-->[androidx.core:core:1.13.1] C:\Users\DAVID\.gradle\caches\transforms-4\07e8acce77cedc48876c1fd2862257bb\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+23        android:protectionLevel="signature" />
+23-->[androidx.core:core:1.13.1] C:\Users\DAVID\.gradle\caches\transforms-4\07e8acce77cedc48876c1fd2862257bb\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+24
+25    <uses-permission android:name="com.soundazar.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+25-->[androidx.core:core:1.13.1] C:\Users\DAVID\.gradle\caches\transforms-4\07e8acce77cedc48876c1fd2862257bb\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+25-->[androidx.core:core:1.13.1] C:\Users\DAVID\.gradle\caches\transforms-4\07e8acce77cedc48876c1fd2862257bb\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+26
+27    <application
+27-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:11:5-43:19
+28        android:allowBackup="true"
+28-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:12:9-35
+29        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+29-->[androidx.core:core:1.13.1] C:\Users\DAVID\.gradle\caches\transforms-4\07e8acce77cedc48876c1fd2862257bb\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
+30        android:debuggable="true"
+31        android:extractNativeLibs="false"
+32        android:icon="@drawable/soundazar_logo"
+32-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:13:9-48
+33        android:label="@string/app_name"
+33-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:15:9-41
+34        android:roundIcon="@drawable/soundazar_logo"
+34-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:14:9-53
+35        android:supportsRtl="true"
+35-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:16:9-35
+36        android:testOnly="true"
+37        android:theme="@style/Theme.SoundAzar"
+37-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:18:9-47
+38        android:usesCleartextTraffic="true" >
+38-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:17:9-44
+39        <activity
+39-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:20:9-27:20
+40            android:name="com.soundazar.app.ui.auth.SplashActivity"
+40-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:21:13-51
+41            android:exported="true" >
+41-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:22:13-36
+42            <intent-filter>
+42-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:23:13-26:29
+43                <action android:name="android.intent.action.MAIN" />
+43-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:24:17-69
+43-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:24:25-66
+44
+45                <category android:name="android.intent.category.LAUNCHER" />
+45-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:25:17-77
+45-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:25:27-74
+46            </intent-filter>
+47        </activity>
+48        <activity
+48-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:29:9-31:40
+49            android:name="com.soundazar.app.ui.auth.LoginActivity"
+49-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:30:13-50
+50            android:exported="false" />
+50-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:31:13-37
+51        <activity
+51-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:33:9-35:40
+52            android:name="com.soundazar.app.ui.auth.RegisterActivity"
+52-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:34:13-53
+53            android:exported="false" />
+53-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:35:13-37
+54        <activity
+54-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:37:9-41:46
+55            android:name="com.soundazar.app.ui.MainActivity"
+55-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:38:13-44
+56            android:configChanges="orientation|screenSize|keyboardHidden"
+56-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:39:13-74
+57            android:exported="false"
+57-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:40:13-37
+58            android:launchMode="singleTop" />
+58-->R:\workspace_android\SoundAzar\app\src\main\AndroidManifest.xml:41:13-43
+59        <activity
+59-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:26:9-43:20
+60            android:name="com.google.firebase.auth.internal.GenericIdpActivity"
+60-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:27:13-80
+61            android:excludeFromRecents="true"
+61-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:28:13-46
+62            android:exported="true"
+62-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:29:13-36
+63            android:launchMode="singleTask"
+63-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:30:13-44
+64            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
+64-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:31:13-72
+65            <intent-filter>
+65-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:32:13-42:29
+66                <action android:name="android.intent.action.VIEW" />
+66-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:33:17-69
+66-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:33:25-66
+67
+68                <category android:name="android.intent.category.DEFAULT" />
+68-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:35:17-76
+68-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:35:27-73
+69                <category android:name="android.intent.category.BROWSABLE" />
+69-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:36:17-78
+69-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:36:27-75
+70
+71                <data
+71-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:38:17-41:51
+72                    android:host="firebase.auth"
+72-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:39:21-49
+73                    android:path="/"
+73-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:40:21-37
+74                    android:scheme="genericidp" />
+74-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:41:21-48
+75            </intent-filter>
+76        </activity>
+77        <activity
+77-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:44:9-61:20
+78            android:name="com.google.firebase.auth.internal.RecaptchaActivity"
+78-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:45:13-79
+79            android:excludeFromRecents="true"
+79-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:46:13-46
+80            android:exported="true"
+80-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:47:13-36
+81            android:launchMode="singleTask"
+81-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:48:13-44
+82            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
+82-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:49:13-72
+83            <intent-filter>
+83-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:50:13-60:29
+84                <action android:name="android.intent.action.VIEW" />
+84-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:33:17-69
+84-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:33:25-66
+85
+86                <category android:name="android.intent.category.DEFAULT" />
+86-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:35:17-76
+86-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:35:27-73
+87                <category android:name="android.intent.category.BROWSABLE" />
+87-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:36:17-78
+87-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:36:27-75
+88
+89                <data
+89-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:38:17-41:51
+90                    android:host="firebase.auth"
+90-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:39:21-49
+91                    android:path="/"
+91-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:40:21-37
+92                    android:scheme="recaptcha" />
+92-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:41:21-48
+93            </intent-filter>
+94        </activity>
+95
+96        <service
+96-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:63:9-69:19
+97            android:name="com.google.firebase.components.ComponentDiscoveryService"
+97-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:64:13-84
+98            android:directBootAware="true"
+98-->[com.google.firebase:firebase-common:23.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\d41568d32a90e9344c64f7d25605e4b5\transformed\firebase-common-23.0.0\AndroidManifest.xml:32:13-43
+99            android:exported="false" >
+99-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:65:13-37
+100            <meta-data
+100-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:66:13-68:85
+101                android:name="com.google.firebase.components:com.google.firebase.auth.FirebaseAuthRegistrar"
+101-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:67:17-109
+102                android:value="com.google.firebase.components.ComponentRegistrar" />
+102-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\9aa880e60364262dccc49351177bae2b\transformed\firebase-auth-25.0.0\AndroidManifest.xml:68:17-82
+103            <meta-data
+103-->[com.google.firebase:firebase-firestore:27.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\336b885c3e7e6ae4409c780480e67abe\transformed\firebase-firestore-27.0.0\AndroidManifest.xml:17:13-19:85
+104                android:name="com.google.firebase.components:com.google.firebase.firestore.FirebaseFirestoreKtxRegistrar"
+104-->[com.google.firebase:firebase-firestore:27.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\336b885c3e7e6ae4409c780480e67abe\transformed\firebase-firestore-27.0.0\AndroidManifest.xml:18:17-122
+105                android:value="com.google.firebase.components.ComponentRegistrar" />
+105-->[com.google.firebase:firebase-firestore:27.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\336b885c3e7e6ae4409c780480e67abe\transformed\firebase-firestore-27.0.0\AndroidManifest.xml:19:17-82
+106            <meta-data
+106-->[com.google.firebase:firebase-firestore:27.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\336b885c3e7e6ae4409c780480e67abe\transformed\firebase-firestore-27.0.0\AndroidManifest.xml:20:13-22:85
+107                android:name="com.google.firebase.components:com.google.firebase.firestore.FirestoreRegistrar"
+107-->[com.google.firebase:firebase-firestore:27.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\336b885c3e7e6ae4409c780480e67abe\transformed\firebase-firestore-27.0.0\AndroidManifest.xml:21:17-111
+108                android:value="com.google.firebase.components.ComponentRegistrar" />
+108-->[com.google.firebase:firebase-firestore:27.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\336b885c3e7e6ae4409c780480e67abe\transformed\firebase-firestore-27.0.0\AndroidManifest.xml:22:17-82
+109            <meta-data
+109-->[com.google.firebase:firebase-common:23.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\d41568d32a90e9344c64f7d25605e4b5\transformed\firebase-common-23.0.0\AndroidManifest.xml:35:13-37:85
+110                android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar"
+110-->[com.google.firebase:firebase-common:23.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\d41568d32a90e9344c64f7d25605e4b5\transformed\firebase-common-23.0.0\AndroidManifest.xml:36:17-109
+111                android:value="com.google.firebase.components.ComponentRegistrar" />
+111-->[com.google.firebase:firebase-common:23.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\d41568d32a90e9344c64f7d25605e4b5\transformed\firebase-common-23.0.0\AndroidManifest.xml:37:17-82
+112        </service>
+113        <service
+113-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\DAVID\.gradle\caches\transforms-4\751f428be869ab84df53b906f0b75676\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:24:9-32:19
+114            android:name="androidx.credentials.playservices.CredentialProviderMetadataHolder"
+114-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\DAVID\.gradle\caches\transforms-4\751f428be869ab84df53b906f0b75676\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:25:13-94
+115            android:enabled="true"
+115-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\DAVID\.gradle\caches\transforms-4\751f428be869ab84df53b906f0b75676\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:26:13-35
+116            android:exported="false" >
+116-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\DAVID\.gradle\caches\transforms-4\751f428be869ab84df53b906f0b75676\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:27:13-37
+117            <meta-data
+117-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\DAVID\.gradle\caches\transforms-4\751f428be869ab84df53b906f0b75676\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:29:13-31:104
+118                android:name="androidx.credentials.CREDENTIAL_PROVIDER_KEY"
+118-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\DAVID\.gradle\caches\transforms-4\751f428be869ab84df53b906f0b75676\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:30:17-76
+119                android:value="androidx.credentials.playservices.CredentialProviderPlayServicesImpl" />
+119-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\DAVID\.gradle\caches\transforms-4\751f428be869ab84df53b906f0b75676\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:31:17-101
+120        </service>
+121
+122        <activity
+122-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\DAVID\.gradle\caches\transforms-4\751f428be869ab84df53b906f0b75676\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:34:9-41:20
+123            android:name="androidx.credentials.playservices.HiddenActivity"
+123-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\DAVID\.gradle\caches\transforms-4\751f428be869ab84df53b906f0b75676\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:35:13-76
+124            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+124-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\DAVID\.gradle\caches\transforms-4\751f428be869ab84df53b906f0b75676\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:36:13-87
+125            android:enabled="true"
+125-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\DAVID\.gradle\caches\transforms-4\751f428be869ab84df53b906f0b75676\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:37:13-35
+126            android:exported="false"
+126-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\DAVID\.gradle\caches\transforms-4\751f428be869ab84df53b906f0b75676\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:38:13-37
+127            android:fitsSystemWindows="true"
+127-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\DAVID\.gradle\caches\transforms-4\751f428be869ab84df53b906f0b75676\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:39:13-45
+128            android:theme="@style/Theme.Hidden" >
+128-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\DAVID\.gradle\caches\transforms-4\751f428be869ab84df53b906f0b75676\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:40:13-48
+129        </activity>
+130        <activity
+130-->[com.google.android.gms:play-services-auth:21.2.0] C:\Users\DAVID\.gradle\caches\transforms-4\bc1f0818a527750857216abc087120af\transformed\play-services-auth-21.2.0\AndroidManifest.xml:23:9-27:75
+131            android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
+131-->[com.google.android.gms:play-services-auth:21.2.0] C:\Users\DAVID\.gradle\caches\transforms-4\bc1f0818a527750857216abc087120af\transformed\play-services-auth-21.2.0\AndroidManifest.xml:24:13-93
+132            android:excludeFromRecents="true"
+132-->[com.google.android.gms:play-services-auth:21.2.0] C:\Users\DAVID\.gradle\caches\transforms-4\bc1f0818a527750857216abc087120af\transformed\play-services-auth-21.2.0\AndroidManifest.xml:25:13-46
+133            android:exported="false"
+133-->[com.google.android.gms:play-services-auth:21.2.0] C:\Users\DAVID\.gradle\caches\transforms-4\bc1f0818a527750857216abc087120af\transformed\play-services-auth-21.2.0\AndroidManifest.xml:26:13-37
+134            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+134-->[com.google.android.gms:play-services-auth:21.2.0] C:\Users\DAVID\.gradle\caches\transforms-4\bc1f0818a527750857216abc087120af\transformed\play-services-auth-21.2.0\AndroidManifest.xml:27:13-72
+135        <!--
+136            Service handling Google Sign-In user revocation. For apps that do not integrate with
+137            Google Sign-In, this service will never be started.
+138        -->
+139        <service
+139-->[com.google.android.gms:play-services-auth:21.2.0] C:\Users\DAVID\.gradle\caches\transforms-4\bc1f0818a527750857216abc087120af\transformed\play-services-auth-21.2.0\AndroidManifest.xml:33:9-37:51
+140            android:name="com.google.android.gms.auth.api.signin.RevocationBoundService"
+140-->[com.google.android.gms:play-services-auth:21.2.0] C:\Users\DAVID\.gradle\caches\transforms-4\bc1f0818a527750857216abc087120af\transformed\play-services-auth-21.2.0\AndroidManifest.xml:34:13-89
+141            android:exported="true"
+141-->[com.google.android.gms:play-services-auth:21.2.0] C:\Users\DAVID\.gradle\caches\transforms-4\bc1f0818a527750857216abc087120af\transformed\play-services-auth-21.2.0\AndroidManifest.xml:35:13-36
+142            android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION"
+142-->[com.google.android.gms:play-services-auth:21.2.0] C:\Users\DAVID\.gradle\caches\transforms-4\bc1f0818a527750857216abc087120af\transformed\play-services-auth-21.2.0\AndroidManifest.xml:36:13-107
+143            android:visibleToInstantApps="true" />
+143-->[com.google.android.gms:play-services-auth:21.2.0] C:\Users\DAVID\.gradle\caches\transforms-4\bc1f0818a527750857216abc087120af\transformed\play-services-auth-21.2.0\AndroidManifest.xml:37:13-48
+144
+145        <provider
+145-->[com.google.firebase:firebase-common:23.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\d41568d32a90e9344c64f7d25605e4b5\transformed\firebase-common-23.0.0\AndroidManifest.xml:23:9-28:39
+146            android:name="com.google.firebase.provider.FirebaseInitProvider"
+146-->[com.google.firebase:firebase-common:23.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\d41568d32a90e9344c64f7d25605e4b5\transformed\firebase-common-23.0.0\AndroidManifest.xml:24:13-77
+147            android:authorities="com.soundazar.app.firebaseinitprovider"
+147-->[com.google.firebase:firebase-common:23.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\d41568d32a90e9344c64f7d25605e4b5\transformed\firebase-common-23.0.0\AndroidManifest.xml:25:13-72
+148            android:directBootAware="true"
+148-->[com.google.firebase:firebase-common:23.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\d41568d32a90e9344c64f7d25605e4b5\transformed\firebase-common-23.0.0\AndroidManifest.xml:26:13-43
+149            android:exported="false"
+149-->[com.google.firebase:firebase-common:23.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\d41568d32a90e9344c64f7d25605e4b5\transformed\firebase-common-23.0.0\AndroidManifest.xml:27:13-37
+150            android:initOrder="100" />
+150-->[com.google.firebase:firebase-common:23.0.0] C:\Users\DAVID\.gradle\caches\transforms-4\d41568d32a90e9344c64f7d25605e4b5\transformed\firebase-common-23.0.0\AndroidManifest.xml:28:13-36
+151        <provider
+151-->[androidx.emoji2:emoji2:1.3.0] C:\Users\DAVID\.gradle\caches\transforms-4\a99ab265a3390e7168f88c13ff6f6c5e\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+152            android:name="androidx.startup.InitializationProvider"
+152-->[androidx.emoji2:emoji2:1.3.0] C:\Users\DAVID\.gradle\caches\transforms-4\a99ab265a3390e7168f88c13ff6f6c5e\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
+153            android:authorities="com.soundazar.app.androidx-startup"
+153-->[androidx.emoji2:emoji2:1.3.0] C:\Users\DAVID\.gradle\caches\transforms-4\a99ab265a3390e7168f88c13ff6f6c5e\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
+154            android:exported="false" >
+154-->[androidx.emoji2:emoji2:1.3.0] C:\Users\DAVID\.gradle\caches\transforms-4\a99ab265a3390e7168f88c13ff6f6c5e\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
+155            <meta-data
+155-->[androidx.emoji2:emoji2:1.3.0] C:\Users\DAVID\.gradle\caches\transforms-4\a99ab265a3390e7168f88c13ff6f6c5e\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+156                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+156-->[androidx.emoji2:emoji2:1.3.0] C:\Users\DAVID\.gradle\caches\transforms-4\a99ab265a3390e7168f88c13ff6f6c5e\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+157                android:value="androidx.startup" />
+157-->[androidx.emoji2:emoji2:1.3.0] C:\Users\DAVID\.gradle\caches\transforms-4\a99ab265a3390e7168f88c13ff6f6c5e\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+158            <meta-data
+158-->[androidx.lifecycle:lifecycle-process:2.8.4] C:\Users\DAVID\.gradle\caches\transforms-4\56c9d98f59ecea737ba27fa132743a11\transformed\lifecycle-process-2.8.4\AndroidManifest.xml:29:13-31:52
+159                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+159-->[androidx.lifecycle:lifecycle-process:2.8.4] C:\Users\DAVID\.gradle\caches\transforms-4\56c9d98f59ecea737ba27fa132743a11\transformed\lifecycle-process-2.8.4\AndroidManifest.xml:30:17-78
+160                android:value="androidx.startup" />
+160-->[androidx.lifecycle:lifecycle-process:2.8.4] C:\Users\DAVID\.gradle\caches\transforms-4\56c9d98f59ecea737ba27fa132743a11\transformed\lifecycle-process-2.8.4\AndroidManifest.xml:31:17-49
+161            <meta-data
+161-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\DAVID\.gradle\caches\transforms-4\c7072eb50ab9a060c93285c906bcfeb9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+162                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+162-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\DAVID\.gradle\caches\transforms-4\c7072eb50ab9a060c93285c906bcfeb9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+163                android:value="androidx.startup" />
+163-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\DAVID\.gradle\caches\transforms-4\c7072eb50ab9a060c93285c906bcfeb9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+164        </provider>
+165
+166        <activity
+166-->[com.google.android.gms:play-services-base:18.9.0] C:\Users\DAVID\.gradle\caches\transforms-4\fd25cfcb97e197ec3b6160b2de9e234a\transformed\play-services-base-18.9.0\AndroidManifest.xml:20:9-22:45
+167            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+167-->[com.google.android.gms:play-services-base:18.9.0] C:\Users\DAVID\.gradle\caches\transforms-4\fd25cfcb97e197ec3b6160b2de9e234a\transformed\play-services-base-18.9.0\AndroidManifest.xml:20:19-85
+168            android:exported="false"
+168-->[com.google.android.gms:play-services-base:18.9.0] C:\Users\DAVID\.gradle\caches\transforms-4\fd25cfcb97e197ec3b6160b2de9e234a\transformed\play-services-base-18.9.0\AndroidManifest.xml:22:19-43
+169            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+169-->[com.google.android.gms:play-services-base:18.9.0] C:\Users\DAVID\.gradle\caches\transforms-4\fd25cfcb97e197ec3b6160b2de9e234a\transformed\play-services-base-18.9.0\AndroidManifest.xml:21:19-78
+170
+171        <meta-data
+171-->[com.google.android.gms:play-services-basement:18.9.0] C:\Users\DAVID\.gradle\caches\transforms-4\f7195a7bb34e0176fe2ecc3a6bfb5bd1\transformed\play-services-basement-18.9.0\AndroidManifest.xml:21:9-23:69
+172            android:name="com.google.android.gms.version"
+172-->[com.google.android.gms:play-services-basement:18.9.0] C:\Users\DAVID\.gradle\caches\transforms-4\f7195a7bb34e0176fe2ecc3a6bfb5bd1\transformed\play-services-basement-18.9.0\AndroidManifest.xml:22:13-58
+173            android:value="@integer/google_play_services_version" />
+173-->[com.google.android.gms:play-services-basement:18.9.0] C:\Users\DAVID\.gradle\caches\transforms-4\f7195a7bb34e0176fe2ecc3a6bfb5bd1\transformed\play-services-basement-18.9.0\AndroidManifest.xml:23:13-66
+174
+175        <receiver
+175-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\DAVID\.gradle\caches\transforms-4\c7072eb50ab9a060c93285c906bcfeb9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+176            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+176-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\DAVID\.gradle\caches\transforms-4\c7072eb50ab9a060c93285c906bcfeb9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+177            android:directBootAware="false"
+177-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\DAVID\.gradle\caches\transforms-4\c7072eb50ab9a060c93285c906bcfeb9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+178            android:enabled="true"
+178-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\DAVID\.gradle\caches\transforms-4\c7072eb50ab9a060c93285c906bcfeb9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+179            android:exported="true"
+179-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\DAVID\.gradle\caches\transforms-4\c7072eb50ab9a060c93285c906bcfeb9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+180            android:permission="android.permission.DUMP" >
+180-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\DAVID\.gradle\caches\transforms-4\c7072eb50ab9a060c93285c906bcfeb9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+181            <intent-filter>
+181-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\DAVID\.gradle\caches\transforms-4\c7072eb50ab9a060c93285c906bcfeb9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+182                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+182-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\DAVID\.gradle\caches\transforms-4\c7072eb50ab9a060c93285c906bcfeb9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+182-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\DAVID\.gradle\caches\transforms-4\c7072eb50ab9a060c93285c906bcfeb9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+183            </intent-filter>
+184            <intent-filter>
+184-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\DAVID\.gradle\caches\transforms-4\c7072eb50ab9a060c93285c906bcfeb9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+185                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+185-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\DAVID\.gradle\caches\transforms-4\c7072eb50ab9a060c93285c906bcfeb9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+185-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\DAVID\.gradle\caches\transforms-4\c7072eb50ab9a060c93285c906bcfeb9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+186            </intent-filter>
+187            <intent-filter>
+187-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\DAVID\.gradle\caches\transforms-4\c7072eb50ab9a060c93285c906bcfeb9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+188                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+188-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\DAVID\.gradle\caches\transforms-4\c7072eb50ab9a060c93285c906bcfeb9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+188-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\DAVID\.gradle\caches\transforms-4\c7072eb50ab9a060c93285c906bcfeb9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+189            </intent-filter>
+190            <intent-filter>
+190-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\DAVID\.gradle\caches\transforms-4\c7072eb50ab9a060c93285c906bcfeb9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+191                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+191-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\DAVID\.gradle\caches\transforms-4\c7072eb50ab9a060c93285c906bcfeb9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+191-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\DAVID\.gradle\caches\transforms-4\c7072eb50ab9a060c93285c906bcfeb9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+192            </intent-filter>
+193        </receiver> <!-- The activities will be merged into the manifest of the hosting app. -->
+194        <activity
+194-->[com.google.android.play:core-common:2.0.3] C:\Users\DAVID\.gradle\caches\transforms-4\20f78438b3a040988cbf16d8a6d53758\transformed\core-common-2.0.3\AndroidManifest.xml:14:9-18:65
+195            android:name="com.google.android.play.core.common.PlayCoreDialogWrapperActivity"
+195-->[com.google.android.play:core-common:2.0.3] C:\Users\DAVID\.gradle\caches\transforms-4\20f78438b3a040988cbf16d8a6d53758\transformed\core-common-2.0.3\AndroidManifest.xml:15:13-93
+196            android:exported="false"
+196-->[com.google.android.play:core-common:2.0.3] C:\Users\DAVID\.gradle\caches\transforms-4\20f78438b3a040988cbf16d8a6d53758\transformed\core-common-2.0.3\AndroidManifest.xml:16:13-37
+197            android:stateNotNeeded="true"
+197-->[com.google.android.play:core-common:2.0.3] C:\Users\DAVID\.gradle\caches\transforms-4\20f78438b3a040988cbf16d8a6d53758\transformed\core-common-2.0.3\AndroidManifest.xml:17:13-42
+198            android:theme="@style/Theme.PlayCore.Transparent" />
+198-->[com.google.android.play:core-common:2.0.3] C:\Users\DAVID\.gradle\caches\transforms-4\20f78438b3a040988cbf16d8a6d53758\transformed\core-common-2.0.3\AndroidManifest.xml:18:13-62
+199    </application>
+200
+201</manifest>

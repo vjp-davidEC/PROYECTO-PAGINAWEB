@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.soundazar.app-mergeDebugResources-49:/values-port/values-port.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\DAVID\\.gradle\\caches\\transforms-4\\36c07431089f61db5c0b46ac0c140273\\transformed\\appcompat-1.7.0\\res\\values-port\\values-port.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "55",
+                        "endOffsets": "106"
+                    }
+                }
+            ]
+        }
+    ]
+}

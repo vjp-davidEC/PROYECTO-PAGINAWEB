@@ -1,0 +1,1209 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Pages /Kids [8 0 R 10 0 R 12 0 R] /Count 3 >>
+endobj
+7 0 obj
+<< /Length 7748 >>
+stream
+q
+0.043 0.067 0.125 rg
+44.00 713.89 507.28 84.00 re f
+Q
+q
+0.000 0.824 0.847 rg
+44.00 713.89 507.28 4.00 re f
+Q
+q
+0.7 w
+0.071 0.165 0.259 rg
+0.000 0.824 0.847 RG
+60.00 768.89 185.00 16.00 re B
+Q
+BT
+0.369 0.949 0.961 rg
+/F2 7.8 Tf
+1 0 0 1 67.00 773.89 Tm
+(ANDROID STUDIO \267 KOTLIN \267 SOUNDAZAR) Tj
+ET
+BT
+0.973 0.980 0.988 rg
+/F2 16.5 Tf
+1 0 0 1 60.00 748.89 Tm
+(Gu\355a para llevar SoundAzar a otros PCs) Tj
+ET
+BT
+0.796 0.835 0.882 rg
+/F1 9.2 Tf
+1 0 0 1 60.00 730.89 Tm
+(Carpeta: kotlin/NuevoKotlin/SoundAzar  \267  C\363mo prepararla, qu\351 borrar y c\363mo abrirla sin errores) Tj
+ET
+q
+0.925 0.996 1.000 rg
+44.00 611.89 507.28 88.00 re f
+Q
+q
+0.031 0.569 0.698 rg
+44.00 611.89 4.00 88.00 re f
+Q
+BT
+0.055 0.455 0.565 rg
+/F2 10 Tf
+1 0 0 1 60.00 680.89 Tm
+(Resumen r\341pido: \277Funcionar\341 en otros ordenadores?) Tj
+ET
+BT
+0.059 0.090 0.165 rg
+/F1 9.6 Tf
+1 0 0 1 60.00 665.89 Tm
+(S\315 funcionar\341 en otros PCs porque el c\363digo fuente \(app/src\), la configuraci\363n de Gradle y) Tj
+ET
+BT
+0.059 0.090 0.165 rg
+/F1 9.6 Tf
+1 0 0 1 60.00 652.39 Tm
+(google-services.json no contienen rutas fijas de tu ordenador. Sin embargo, tal como est\341 ahora fallar\341 al) Tj
+ET
+BT
+0.059 0.090 0.165 rg
+/F1 9.6 Tf
+1 0 0 1 60.00 638.89 Tm
+(abrirla o compilarla en otro PC porque tiene archivos locales con rutas de tu usuario \(DAVID\) y tu JDK local) Tj
+ET
+BT
+0.059 0.090 0.165 rg
+/F1 9.6 Tf
+1 0 0 1 60.00 625.39 Tm
+(que debes eliminar antes de copiarla o subirla a Git.) Tj
+ET
+q
+0.043 0.067 0.125 rg
+44.00 580.89 20.00 19.00 re f
+Q
+BT
+0.369 0.949 0.961 rg
+/F2 10 Tf
+1 0 0 1 51.00 586.39 Tm
+(1) Tj
+ET
+BT
+0.043 0.067 0.125 rg
+/F2 12 Tf
+1 0 0 1 71.00 586.39 Tm
+(\277Qu\351 carpeta hay que abrir en Android Studio?) Tj
+ET
+q
+1.2 w
+0.886 0.910 0.941 RG
+44.00 576.89 m 551.28 576.89 l S
+Q
+BT
+0.118 0.161 0.231 rg
+/F1 9.7 Tf
+1 0 0 1 44.00 557.89 Tm
+(Dentro de kotlin/NuevoKotlin hay una carpeta intermedia. En el otro PC abre siempre directamente la subcarpeta) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.7 Tf
+1 0 0 1 44.00 544.39 Tm
+(SoundAzar:) Tj
+ET
+q
+0.8 w
+0.996 0.949 0.949 rg
+0.996 0.792 0.792 RG
+44.00 456.49 247.64 76.40 re B
+Q
+q
+0.863 0.149 0.149 rg
+44.00 456.49 4.00 76.40 re f
+Q
+BT
+0.725 0.110 0.110 rg
+/F2 9.6 Tf
+1 0 0 1 56.00 516.89 Tm
+(NO abrir: kotlin/NuevoKotlin) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.1 Tf
+1 0 0 1 56.00 501.89 Tm
+(Es solo una carpeta contenedora. No contiene) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.1 Tf
+1 0 0 1 56.00 489.09 Tm
+(settings.gradle.kts ni build.gradle.kts, as\355 que Android) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.1 Tf
+1 0 0 1 56.00 476.29 Tm
+(Studio no la detectar\341 como un proyecto Gradle.) Tj
+ET
+q
+0.8 w
+0.941 0.992 0.957 rg
+0.733 0.969 0.816 RG
+303.64 456.49 247.64 76.40 re B
+Q
+q
+0.086 0.639 0.290 rg
+303.64 456.49 4.00 76.40 re f
+Q
+BT
+0.082 0.502 0.239 rg
+/F2 9.6 Tf
+1 0 0 1 315.64 516.89 Tm
+(S\315 abrir: kotlin/NuevoKotlin/SoundAzar) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.1 Tf
+1 0 0 1 315.64 501.89 Tm
+(Es el proyecto real de Android Studio \(incluye) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.1 Tf
+1 0 0 1 315.64 489.09 Tm
+(settings.gradle.kts, build.gradle.kts, gradlew y app/\).) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.1 Tf
+1 0 0 1 315.64 476.29 Tm
+(\301brela siempre con File -> Open...) Tj
+ET
+BT
+0.278 0.333 0.412 rg
+/F3 8.8 Tf
+1 0 0 1 44.00 437.49 Tm
+(Nota: El c\363digo fuente app/src dentro de kotlin/NuevoKotlin/SoundAzar es id\351ntico al de kotlin/SoundAzar.) Tj
+ET
+q
+0.043 0.067 0.125 rg
+44.00 405.99 20.00 19.00 re f
+Q
+BT
+0.369 0.949 0.961 rg
+/F2 10 Tf
+1 0 0 1 51.00 411.49 Tm
+(2) Tj
+ET
+BT
+0.043 0.067 0.125 rg
+/F2 12 Tf
+1 0 0 1 71.00 411.49 Tm
+(Archivos locales que fallar\341n en otros PCs) Tj
+ET
+q
+1.2 w
+0.886 0.910 0.941 RG
+44.00 401.99 m 551.28 401.99 l S
+Q
+BT
+0.118 0.161 0.231 rg
+/F1 9.7 Tf
+1 0 0 1 44.00 382.99 Tm
+(Estos archivos dentro de SoundAzar guardan rutas absolutas de tu equipo o cach\351s temporales:) Tj
+ET
+q
+0.059 0.090 0.165 rg
+44.00 349.49 507.28 22.00 re f
+Q
+BT
+0.973 0.980 0.988 rg
+/F2 8.8 Tf
+1 0 0 1 51.00 356.99 Tm
+(Archivo / Carpeta) Tj
+ET
+BT
+0.973 0.980 0.988 rg
+/F2 8.8 Tf
+1 0 0 1 221.00 356.99 Tm
+(Qu\351 contiene ahora) Tj
+ET
+BT
+0.973 0.980 0.988 rg
+/F2 8.8 Tf
+1 0 0 1 386.00 356.99 Tm
+(Por qu\351 falla en otros PCs) Tj
+ET
+q
+0.7 w
+0.886 0.910 0.941 RG
+44.00 303.09 m 551.28 303.09 l S
+Q
+BT
+0.624 0.071 0.224 rg
+/F5 8.3 Tf
+1 0 0 1 51.00 336.49 Tm
+(local.properties) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 8.8 Tf
+1 0 0 1 221.00 336.49 Tm
+(sdk.dir=C:\\Users\\DAVID\\AppData\\Lo) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 8.8 Tf
+1 0 0 1 221.00 324.69 Tm
+(cal\\Android\\Sdk) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 8.8 Tf
+1 0 0 1 386.00 336.49 Tm
+(Error seguro: en otro PC el usuario no) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 8.8 Tf
+1 0 0 1 386.00 324.69 Tm
+(es DAVID \(o es Mac/Linux\) y Gradle no) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 8.8 Tf
+1 0 0 1 386.00 312.89 Tm
+(encuentra el SDK.) Tj
+ET
+q
+0.973 0.980 0.988 rg
+44.00 256.69 507.28 46.40 re f
+Q
+q
+0.7 w
+0.886 0.910 0.941 RG
+44.00 256.69 m 551.28 256.69 l S
+Q
+BT
+0.624 0.071 0.224 rg
+/F5 8.3 Tf
+1 0 0 1 51.00 290.09 Tm
+(.gradle/config.properties +) Tj
+ET
+BT
+0.624 0.071 0.224 rg
+/F5 8.3 Tf
+1 0 0 1 51.00 278.29 Tm
+(.idea/gradle.xml) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 8.8 Tf
+1 0 0 1 221.00 290.09 Tm
+(java.home=C:\\Program) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 8.8 Tf
+1 0 0 1 221.00 278.29 Tm
+(Files\\Java\\jdk-21 usando) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 8.8 Tf
+1 0 0 1 221.00 266.49 Tm
+(#GRADLE_LOCAL_JAVA_HOME) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 8.8 Tf
+1 0 0 1 386.00 290.09 Tm
+(Error seguro si el otro PC no tiene JDK) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 8.8 Tf
+1 0 0 1 386.00 278.29 Tm
+(21 exactamente en esa ruta de) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 8.8 Tf
+1 0 0 1 386.00 266.49 Tm
+(Windows.) Tj
+ET
+q
+0.7 w
+0.886 0.910 0.941 RG
+44.00 222.09 m 551.28 222.09 l S
+Q
+BT
+0.624 0.071 0.224 rg
+/F5 8.3 Tf
+1 0 0 1 51.00 243.69 Tm
+(.idea/deploymentTargetSelector.) Tj
+ET
+BT
+0.624 0.071 0.224 rg
+/F5 8.3 Tf
+1 0 0 1 51.00 231.89 Tm
+(xml) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 8.8 Tf
+1 0 0 1 221.00 243.69 Tm
+(C:\\Users\\DAVID\\.android\\avd\\Pixel_7) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 8.8 Tf
+1 0 0 1 221.00 231.89 Tm
+(_3_2.avd) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 8.8 Tf
+1 0 0 1 386.00 243.69 Tm
+(Apunta a tu emulador concreto, que no) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 8.8 Tf
+1 0 0 1 386.00 231.89 Tm
+(existe en otros PCs.) Tj
+ET
+q
+0.973 0.980 0.988 rg
+44.00 175.69 507.28 46.40 re f
+Q
+q
+0.7 w
+0.886 0.910 0.941 RG
+44.00 175.69 m 551.28 175.69 l S
+Q
+BT
+0.624 0.071 0.224 rg
+/F5 8.3 Tf
+1 0 0 1 51.00 209.09 Tm
+(app/build/ y .gradle/) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 8.8 Tf
+1 0 0 1 221.00 209.09 Tm
+(~115 MB \(app/build\) + ~2,1 MB \(.gradle\)) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 8.8 Tf
+1 0 0 1 386.00 209.09 Tm
+(Cach\351s y compilaciones locales) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 8.8 Tf
+1 0 0 1 386.00 197.29 Tm
+(innecesarias que solo ocupan espacio y) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 8.8 Tf
+1 0 0 1 386.00 185.49 Tm
+(causan conflictos.) Tj
+ET
+q
+0.7 w
+0.886 0.910 0.941 RG
+44.00 129.29 m 551.28 129.29 l S
+Q
+BT
+0.624 0.071 0.224 rg
+/F5 8.3 Tf
+1 0 0 1 51.00 162.69 Tm
+(gradlew) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 8.8 Tf
+1 0 0 1 221.00 162.69 Tm
+(Saltos de l\355nea CRLF \(Windows\)) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 8.8 Tf
+1 0 0 1 386.00 162.69 Tm
+(En Windows \(gradlew.bat\) va bien, pero) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 8.8 Tf
+1 0 0 1 386.00 150.89 Tm
+(en Linux/macOS ./gradlew falla si no) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 8.8 Tf
+1 0 0 1 386.00 139.09 Tm
+(se pasa a LF.) Tj
+ET
+q 0.6 w 0.886 0.910 0.941 RG
+44 38 m 551.28 38 l S Q
+BT 0.392 0.455 0.545 rg /F1 8.2 Tf
+1 0 0 1 44 24 Tm (SoundAzar \267 Gu\355a de portabilidad para Android Studio \(kotlin/NuevoKotlin/SoundAzar\)) Tj ET
+BT 0.392 0.455 0.545 rg /F1 8.2 Tf
+1 0 0 1 503.23 24 Tm (P\341gina 1 de 3) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R /F5 5 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 7206 >>
+stream
+q
+0.043 0.067 0.125 rg
+44.00 778.89 20.00 19.00 re f
+Q
+BT
+0.369 0.949 0.961 rg
+/F2 10 Tf
+1 0 0 1 51.00 784.39 Tm
+(3) Tj
+ET
+BT
+0.043 0.067 0.125 rg
+/F2 12 Tf
+1 0 0 1 71.00 784.39 Tm
+(Paso a paso ANTES de copiarla o subirla a Git) Tj
+ET
+q
+1.2 w
+0.886 0.910 0.941 RG
+44.00 774.89 m 551.28 774.89 l S
+Q
+BT
+0.118 0.161 0.231 rg
+/F1 9.7 Tf
+1 0 0 1 44.00 755.89 Tm
+(Dentro de kotlin/NuevoKotlin/SoundAzar, borra estos 5 elementos antes de copiar la carpeta \(en USB, ZIP o Git\).) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.7 Tf
+1 0 0 1 44.00 742.39 Tm
+(Android Studio los volver\341 a generar autom\341ticamente en el otro ordenador:) Tj
+ET
+q
+0.8 w
+1.000 0.945 0.949 rg
+0.992 0.643 0.686 RG
+44.00 709.89 104.40 21.00 re B
+Q
+BT
+0.624 0.071 0.224 rg
+/F5 9 Tf
+1 0 0 1 53.00 716.89 Tm
+(local.properties) Tj
+ET
+q
+0.8 w
+1.000 0.945 0.949 rg
+0.992 0.643 0.686 RG
+156.40 709.89 61.20 21.00 re B
+Q
+BT
+0.624 0.071 0.224 rg
+/F5 9 Tf
+1 0 0 1 165.40 716.89 Tm
+(.gradle/) Tj
+ET
+q
+0.8 w
+1.000 0.945 0.949 rg
+0.992 0.643 0.686 RG
+225.60 709.89 50.40 21.00 re B
+Q
+BT
+0.624 0.071 0.224 rg
+/F5 9 Tf
+1 0 0 1 234.60 716.89 Tm
+(.idea/) Tj
+ET
+q
+0.8 w
+1.000 0.945 0.949 rg
+0.992 0.643 0.686 RG
+284.00 709.89 61.20 21.00 re B
+Q
+BT
+0.624 0.071 0.224 rg
+/F5 9 Tf
+1 0 0 1 293.00 716.89 Tm
+(.kotlin/) Tj
+ET
+q
+0.8 w
+1.000 0.945 0.949 rg
+0.992 0.643 0.686 RG
+353.20 709.89 72.00 21.00 re B
+Q
+BT
+0.624 0.071 0.224 rg
+/F5 9 Tf
+1 0 0 1 362.20 716.89 Tm
+(app/build/) Tj
+ET
+BT
+0.059 0.090 0.165 rg
+/F2 9.4 Tf
+1 0 0 1 44.00 688.89 Tm
+(Elementos que S\315 debes mantener obligatoriamente dentro de SoundAzar:) Tj
+ET
+BT
+0.031 0.569 0.698 rg
+/F2 10 Tf
+1 0 0 1 48.00 672.39 Tm
+(\225) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.3 Tf
+1 0 0 1 60.00 672.39 Tm
+(app/src/ \(todo el c\363digo Kotlin .kt, layouts XML, recursos gr\341ficos y AndroidManifest.xml\).) Tj
+ET
+BT
+0.031 0.569 0.698 rg
+/F2 10 Tf
+1 0 0 1 48.00 657.59 Tm
+(\225) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.3 Tf
+1 0 0 1 60.00 657.59 Tm
+(app/google-services.json \(configuraci\363n del proyecto Firebase soundazar-2dam\).) Tj
+ET
+BT
+0.031 0.569 0.698 rg
+/F2 10 Tf
+1 0 0 1 48.00 642.79 Tm
+(\225) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.3 Tf
+1 0 0 1 60.00 642.79 Tm
+(app/build.gradle.kts, app/proguard-rules.pro, build.gradle.kts, settings.gradle.kts y gradle.properties.) Tj
+ET
+BT
+0.031 0.569 0.698 rg
+/F2 10 Tf
+1 0 0 1 48.00 627.99 Tm
+(\225) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.3 Tf
+1 0 0 1 60.00 627.99 Tm
+(gradle/wrapper/ \(gradle-wrapper.jar y gradle-wrapper.properties\), gradlew y gradlew.bat.) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.3 Tf
+1 0 0 1 44.00 607.19 Tm
+(Si vas a subir el proyecto a Git/GitHub, crea un archivo .gitignore dentro de SoundAzar con estas l\355neas:) Tj
+ET
+q
+0.059 0.090 0.165 rg
+44.00 497.29 507.28 101.40 re f
+Q
+BT
+0.886 0.910 0.941 rg
+/F4 8.8 Tf
+1 0 0 1 56.00 583.69 Tm
+(local.properties) Tj
+ET
+BT
+0.886 0.910 0.941 rg
+/F4 8.8 Tf
+1 0 0 1 56.00 571.49 Tm
+(.gradle/) Tj
+ET
+BT
+0.886 0.910 0.941 rg
+/F4 8.8 Tf
+1 0 0 1 56.00 559.29 Tm
+(.idea/) Tj
+ET
+BT
+0.886 0.910 0.941 rg
+/F4 8.8 Tf
+1 0 0 1 56.00 547.09 Tm
+(.kotlin/) Tj
+ET
+BT
+0.886 0.910 0.941 rg
+/F4 8.8 Tf
+1 0 0 1 56.00 534.89 Tm
+(build/) Tj
+ET
+BT
+0.886 0.910 0.941 rg
+/F4 8.8 Tf
+1 0 0 1 56.00 522.69 Tm
+(app/build/) Tj
+ET
+BT
+0.886 0.910 0.941 rg
+/F4 8.8 Tf
+1 0 0 1 56.00 510.49 Tm
+(*.iml) Tj
+ET
+q
+0.043 0.067 0.125 rg
+44.00 467.29 20.00 19.00 re f
+Q
+BT
+0.369 0.949 0.961 rg
+/F2 10 Tf
+1 0 0 1 51.00 472.79 Tm
+(4) Tj
+ET
+BT
+0.043 0.067 0.125 rg
+/F2 12 Tf
+1 0 0 1 71.00 472.79 Tm
+(Paso a paso EN EL OTRO PC \(Android Studio\)) Tj
+ET
+q
+1.2 w
+0.886 0.910 0.941 RG
+44.00 463.29 m 551.28 463.29 l S
+Q
+BT
+0.118 0.161 0.231 rg
+/F1 9.7 Tf
+1 0 0 1 44.00 444.29 Tm
+(Una vez llevada la carpeta limpia SoundAzar al ordenador nuevo, haz lo siguiente:) Tj
+ET
+q
+0.8 w
+0.973 0.980 0.988 rg
+0.886 0.910 0.941 RG
+44.00 363.39 507.28 69.40 re B
+Q
+q
+0.031 0.569 0.698 rg
+54.00 406.79 18.00 18.00 re f
+Q
+BT
+1.000 1.000 1.000 rg
+/F2 9.2 Tf
+1 0 0 1 60.30 412.29 Tm
+(1) Tj
+ET
+BT
+0.059 0.090 0.165 rg
+/F2 9.7 Tf
+1 0 0 1 80.00 413.79 Tm
+(Comprobar requisitos del ordenador) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.3 Tf
+1 0 0 1 80.00 398.79 Tm
+(Necesita Android Studio instalado, Android SDK 34 \(compileSdk = 34\), JDK 17 o 21 \(sirve el JetBrains) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.3 Tf
+1 0 0 1 80.00 385.99 Tm
+(Runtime que ya trae Android Studio\) y conexi\363n a internet para la primera sincronizaci\363n \(descarga librer\355as) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.3 Tf
+1 0 0 1 80.00 373.19 Tm
+(de Google, Maven Central y JitPack\).) Tj
+ET
+q
+0.8 w
+0.973 0.980 0.988 rg
+0.886 0.910 0.941 RG
+44.00 300.79 507.28 56.60 re B
+Q
+q
+0.031 0.569 0.698 rg
+54.00 331.39 18.00 18.00 re f
+Q
+BT
+1.000 1.000 1.000 rg
+/F2 9.2 Tf
+1 0 0 1 60.30 336.89 Tm
+(2) Tj
+ET
+BT
+0.059 0.090 0.165 rg
+/F2 9.7 Tf
+1 0 0 1 80.00 338.39 Tm
+(Abrir exactamente la carpeta SoundAzar) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.3 Tf
+1 0 0 1 80.00 323.39 Tm
+(En Android Studio ve a File -> Open... y selecciona la carpeta SoundAzar \(nunca la carpeta padre) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.3 Tf
+1 0 0 1 80.00 310.59 Tm
+(NuevoKotlin\).) Tj
+ET
+q
+0.8 w
+0.973 0.980 0.988 rg
+0.886 0.910 0.941 RG
+44.00 238.19 507.28 56.60 re B
+Q
+q
+0.031 0.569 0.698 rg
+54.00 268.79 18.00 18.00 re f
+Q
+BT
+1.000 1.000 1.000 rg
+/F2 9.2 Tf
+1 0 0 1 60.30 274.29 Tm
+(3) Tj
+ET
+BT
+0.059 0.090 0.165 rg
+/F2 9.7 Tf
+1 0 0 1 80.00 275.79 Tm
+(Esperar a que termine Gradle Sync) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.3 Tf
+1 0 0 1 80.00 260.79 Tm
+(Al no existir local.properties ni .gradle/, Android Studio detectar\341 autom\341ticamente el Android SDK de ese PC,) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.3 Tf
+1 0 0 1 80.00 247.99 Tm
+(generar\341 su propio local.properties y descargar\341 Gradle 8.7 y las dependencias.) Tj
+ET
+q
+0.8 w
+0.973 0.980 0.988 rg
+0.886 0.910 0.941 RG
+44.00 175.59 507.28 56.60 re B
+Q
+q
+0.031 0.569 0.698 rg
+54.00 206.19 18.00 18.00 re f
+Q
+BT
+1.000 1.000 1.000 rg
+/F2 9.2 Tf
+1 0 0 1 60.30 211.69 Tm
+(4) Tj
+ET
+BT
+0.059 0.090 0.165 rg
+/F2 9.7 Tf
+1 0 0 1 80.00 213.19 Tm
+(Si Gradle muestra un error de JDK) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.3 Tf
+1 0 0 1 80.00 198.19 Tm
+(Ve a File -> Settings -> Build, Execution, Deployment -> Build Tools -> Gradle, selecciona jbr-21 o jbr-17 \(el) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.3 Tf
+1 0 0 1 80.00 185.39 Tm
+(JDK embebido de Android Studio\) en Gradle JDK y pulsa Sync Now.) Tj
+ET
+q
+0.8 w
+0.973 0.980 0.988 rg
+0.886 0.910 0.941 RG
+44.00 112.99 507.28 56.60 re B
+Q
+q
+0.031 0.569 0.698 rg
+54.00 143.59 18.00 18.00 re f
+Q
+BT
+1.000 1.000 1.000 rg
+/F2 9.2 Tf
+1 0 0 1 60.30 149.09 Tm
+(5) Tj
+ET
+BT
+0.059 0.090 0.165 rg
+/F2 9.7 Tf
+1 0 0 1 80.00 150.59 Tm
+(Elegir emulador o m\363vil y pulsar Run) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.3 Tf
+1 0 0 1 80.00 135.59 Tm
+(Selecciona un emulador Android \(API 24 o superior\) o un dispositivo Android conectado por USB en la barra) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.3 Tf
+1 0 0 1 80.00 122.79 Tm
+(superior y pulsa el bot\363n Run \(tri\341ngulo verde\).) Tj
+ET
+q 0.6 w 0.886 0.910 0.941 RG
+44 38 m 551.28 38 l S Q
+BT 0.392 0.455 0.545 rg /F1 8.2 Tf
+1 0 0 1 44 24 Tm (SoundAzar \267 Gu\355a de portabilidad para Android Studio \(kotlin/NuevoKotlin/SoundAzar\)) Tj ET
+BT 0.392 0.455 0.545 rg /F1 8.2 Tf
+1 0 0 1 501.10 24 Tm (P\341gina 2 de 3) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R /F5 5 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 5492 >>
+stream
+q
+0.043 0.067 0.125 rg
+44.00 778.89 20.00 19.00 re f
+Q
+BT
+0.369 0.949 0.961 rg
+/F2 10 Tf
+1 0 0 1 51.00 784.39 Tm
+(5) Tj
+ET
+BT
+0.043 0.067 0.125 rg
+/F2 12 Tf
+1 0 0 1 71.00 784.39 Tm
+(Firebase y el bot\363n \253Continuar con Google\273) Tj
+ET
+q
+1.2 w
+0.886 0.910 0.941 RG
+44.00 774.89 m 551.28 774.89 l S
+Q
+q
+1.000 0.984 0.922 rg
+44.00 663.39 507.28 101.50 re f
+Q
+q
+0.851 0.467 0.024 rg
+44.00 663.39 4.00 101.50 re f
+Q
+BT
+0.573 0.251 0.055 rg
+/F2 10 Tf
+1 0 0 1 60.00 745.89 Tm
+(Qu\351 funciona al instante y qu\351 requiere un paso extra) Tj
+ET
+BT
+0.059 0.090 0.165 rg
+/F1 9.6 Tf
+1 0 0 1 60.00 730.89 Tm
+(El login con correo/usuario y contrase\361a, el registro, el reproductor y Cloud Firestore funcionar\341n) Tj
+ET
+BT
+0.059 0.090 0.165 rg
+/F1 9.6 Tf
+1 0 0 1 60.00 717.39 Tm
+(directamente en cualquier PC porque app/google-services.json ya est\341 incluido. En cambio, el bot\363n) Tj
+ET
+BT
+0.059 0.090 0.165 rg
+/F1 9.6 Tf
+1 0 0 1 60.00 703.89 Tm
+(\253Continuar con Google\273 \(Google Sign-In\) comprueba la huella SHA-1 del debug.keystore propio de cada) Tj
+ET
+BT
+0.059 0.090 0.165 rg
+/F1 9.6 Tf
+1 0 0 1 60.00 690.39 Tm
+(ordenador \(adem\341s el google-services.json actual solo tiene cliente web client_type: 3\). Para que Google) Tj
+ET
+BT
+0.059 0.090 0.165 rg
+/F1 9.6 Tf
+1 0 0 1 60.00 676.89 Tm
+(Sign-In funcione en el otro PC, sigue estos 4 pasos:) Tj
+ET
+q
+0.8 w
+0.973 0.980 0.988 rg
+0.886 0.910 0.941 RG
+44.00 594.79 507.28 56.60 re B
+Q
+q
+0.031 0.569 0.698 rg
+54.00 625.39 18.00 18.00 re f
+Q
+BT
+1.000 1.000 1.000 rg
+/F2 9.2 Tf
+1 0 0 1 60.30 630.89 Tm
+(1) Tj
+ET
+BT
+0.059 0.090 0.165 rg
+/F2 9.7 Tf
+1 0 0 1 80.00 632.39 Tm
+(Obtener el SHA-1 en el otro PC) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.3 Tf
+1 0 0 1 80.00 617.39 Tm
+(Abre la pesta\361a Terminal de Android Studio dentro de SoundAzar y ejecuta: .\\gradlew.bat signingReport \(en) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.3 Tf
+1 0 0 1 80.00 604.59 Tm
+(Mac/Linux: ./gradlew signingReport\).) Tj
+ET
+q
+0.8 w
+0.973 0.980 0.988 rg
+0.886 0.910 0.941 RG
+44.00 544.99 507.28 43.80 re B
+Q
+q
+0.031 0.569 0.698 rg
+54.00 562.79 18.00 18.00 re f
+Q
+BT
+1.000 1.000 1.000 rg
+/F2 9.2 Tf
+1 0 0 1 60.30 568.29 Tm
+(2) Tj
+ET
+BT
+0.059 0.090 0.165 rg
+/F2 9.7 Tf
+1 0 0 1 80.00 569.79 Tm
+(Copiar la huella SHA1 de debug) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.3 Tf
+1 0 0 1 80.00 554.79 Tm
+(Busca en la salida el bloque \253Variant: debug\273 y copia el c\363digo que aparece junto a \253SHA1:\273.) Tj
+ET
+q
+0.8 w
+0.973 0.980 0.988 rg
+0.886 0.910 0.941 RG
+44.00 482.39 507.28 56.60 re B
+Q
+q
+0.031 0.569 0.698 rg
+54.00 512.99 18.00 18.00 re f
+Q
+BT
+1.000 1.000 1.000 rg
+/F2 9.2 Tf
+1 0 0 1 60.30 518.49 Tm
+(3) Tj
+ET
+BT
+0.059 0.090 0.165 rg
+/F2 9.7 Tf
+1 0 0 1 80.00 519.99 Tm
+(Registrar el SHA-1 en Firebase Console) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.3 Tf
+1 0 0 1 80.00 504.99 Tm
+(Entra en Firebase Console -> proyecto soundazar-2dam -> Configuraci\363n del proyecto -> Tus apps) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.3 Tf
+1 0 0 1 80.00 492.19 Tm
+(\(com.soundazar.app\) -> Agregar huella digital y pega ese SHA-1.) Tj
+ET
+q
+0.8 w
+0.973 0.980 0.988 rg
+0.886 0.910 0.941 RG
+44.00 419.79 507.28 56.60 re B
+Q
+q
+0.031 0.569 0.698 rg
+54.00 450.39 18.00 18.00 re f
+Q
+BT
+1.000 1.000 1.000 rg
+/F2 9.2 Tf
+1 0 0 1 60.30 455.89 Tm
+(4) Tj
+ET
+BT
+0.059 0.090 0.165 rg
+/F2 9.7 Tf
+1 0 0 1 80.00 457.39 Tm
+(Actualizar google-services.json) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.3 Tf
+1 0 0 1 80.00 442.39 Tm
+(Descarga el nuevo google-services.json desde Firebase Console y sustituye el archivo en) Tj
+ET
+BT
+0.118 0.161 0.231 rg
+/F1 9.3 Tf
+1 0 0 1 80.00 429.59 Tm
+(SoundAzar/app/google-services.json.) Tj
+ET
+q
+0.043 0.067 0.125 rg
+44.00 394.79 20.00 19.00 re f
+Q
+BT
+0.369 0.949 0.961 rg
+/F2 10 Tf
+1 0 0 1 51.00 400.29 Tm
+(6) Tj
+ET
+BT
+0.043 0.067 0.125 rg
+/F2 12 Tf
+1 0 0 1 71.00 400.29 Tm
+(Checklist r\341pida antes de cambiar de ordenador) Tj
+ET
+q
+1.2 w
+0.886 0.910 0.941 RG
+44.00 390.79 m 551.28 390.79 l S
+Q
+q
+0.9 w
+0.973 0.980 0.988 rg
+0.796 0.835 0.882 RG
+44.00 275.29 507.28 105.50 re B
+Q
+q
+1.1 w
+1.000 1.000 1.000 rg
+0.031 0.569 0.698 RG
+56.00 358.79 10.00 10.00 re B
+Q
+BT
+0.059 0.090 0.165 rg
+/F1 9.3 Tf
+1 0 0 1 73.00 360.29 Tm
+(He borrado local.properties, .gradle/, .idea/, .kotlin/ y app/build/ dentro de SoundAzar.) Tj
+ET
+q
+1.1 w
+1.000 1.000 1.000 rg
+0.031 0.569 0.698 RG
+56.00 341.29 10.00 10.00 re B
+Q
+BT
+0.059 0.090 0.165 rg
+/F1 9.3 Tf
+1 0 0 1 73.00 342.79 Tm
+(He verificado que siguen existiendo app/src/, app/google-services.json, build.gradle.kts y settings.gradle.kts.) Tj
+ET
+q
+1.1 w
+1.000 1.000 1.000 rg
+0.031 0.569 0.698 RG
+56.00 323.79 10.00 10.00 re B
+Q
+BT
+0.059 0.090 0.165 rg
+/F1 9.3 Tf
+1 0 0 1 73.00 325.29 Tm
+(En el otro PC abro directamente la carpeta SoundAzar \(no NuevoKotlin\).) Tj
+ET
+q
+1.1 w
+1.000 1.000 1.000 rg
+0.031 0.569 0.698 RG
+56.00 306.29 10.00 10.00 re B
+Q
+BT
+0.059 0.090 0.165 rg
+/F1 9.3 Tf
+1 0 0 1 73.00 307.79 Tm
+(El otro PC tiene internet para el primer Gradle Sync y Android SDK 34 instalado.) Tj
+ET
+q
+1.1 w
+1.000 1.000 1.000 rg
+0.031 0.569 0.698 RG
+56.00 288.79 10.00 10.00 re B
+Q
+BT
+0.059 0.090 0.165 rg
+/F1 9.3 Tf
+1 0 0 1 73.00 290.29 Tm
+(\(Opcional\) Si quiero usar \253Continuar con Google\273 en el otro PC, he a\361adido su SHA-1 en Firebase Console.) Tj
+ET
+q 0.6 w 0.886 0.910 0.941 RG
+44 38 m 551.28 38 l S Q
+BT 0.392 0.455 0.545 rg /F1 8.2 Tf
+1 0 0 1 44 24 Tm (SoundAzar \267 Gu\355a de portabilidad para Android Studio \(kotlin/NuevoKotlin/SoundAzar\)) Tj ET
+BT 0.392 0.455 0.545 rg /F1 8.2 Tf
+1 0 0 1 501.10 24 Tm (P\341gina 3 de 3) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R /F5 5 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Type /Catalog /Pages 6 0 R >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000319 00000 n 
+0000000414 00000 n 
+0000000514 00000 n 
+0000000585 00000 n 
+0000008385 00000 n 
+0000008557 00000 n 
+0000015815 00000 n 
+0000015988 00000 n 
+0000021533 00000 n 
+0000021707 00000 n 
+trailer
+<< /Size 14 /Root 13 0 R >>
+startxref
+21757
+%%EOF

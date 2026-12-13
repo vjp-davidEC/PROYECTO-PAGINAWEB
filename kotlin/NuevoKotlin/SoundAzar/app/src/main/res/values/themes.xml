@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SoundAzar" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/sa_cyan</item>
+        <item name="colorOnPrimary">@color/sa_bg</item>
+        <item name="colorSecondary">@color/sa_purple</item>
+        <item name="colorOnSecondary">@color/sa_text</item>
+        <item name="colorSurface">@color/sa_panel</item>
+        <item name="colorOnSurface">@color/sa_text</item>
+        <item name="android:colorBackground">@color/sa_bg</item>
+        <item name="android:statusBarColor">@color/sa_bg</item>
+        <item name="android:navigationBarColor">@color/sa_panel</item>
+    </style>
+</resources>

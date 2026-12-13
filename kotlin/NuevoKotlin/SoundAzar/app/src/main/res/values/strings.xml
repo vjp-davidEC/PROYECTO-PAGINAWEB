@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SoundAzar</string>
+    <string name="tagline">"Que el único límite sea tu ritmo"</string>
+    <string name="login_subtitle">Acceso de usuarios y administradores</string>
+    <string name="btn_login">Iniciar Sesión</string>
+    <string name="btn_google">Continuar con Google</string>
+    <string name="btn_go_register">¿No tienes cuenta? Regístrate</string>
+    <string name="btn_register">Registrarme y Entrar</string>
+    <string name="btn_save">Guardar cambios</string>
+    <string name="btn_logout">Cerrar sesión</string>
+</resources>
