@@ -435,6 +435,40 @@ Además del uso en escritorio, la aplicación está optimizada para ejecutarse d
 
 ![Captura 16 - Pantalla de Bloqueo](img_entregables/16_pantalla_bloqueo_reproductor.png)
 
+#### C. Capturas de la ejecución en la aplicación Android nativa
+
+17. **Captura 17 — Icono oficial corporativo de SoundAzar instalado en el lanzador de Android.**
+
+![Captura 17 - Icono SoundAzar en Android](img_entregables/17_android_icono_app.png)
+
+18. **Captura 18 — Pantalla de Inicio de Sesión en la app Android nativa (correo/`@usuario`, contraseña, Google y acceso a registro).**
+
+![Captura 18 - Login en Android Nativo](img_entregables/18_android_login.jpg)
+
+19. **Captura 19 — Pantalla de Registro (`Crear cuenta SoundAzar`) en Android con validación de campos, modo favorito y biografía.**
+
+![Captura 19 - Registro en Android Nativo](img_entregables/19_android_registro.png)
+
+20. **Captura 20 — Pantalla de Bienvenida personalizada en Android para usuario Oyente (`¡Bienvenido/a, @pedrox!`), sin pestaña `Admin`.**
+
+![Captura 20 - Bienvenida Oyente en Android](img_entregables/20_android_bienvenida_oyente.jpg)
+
+21. **Captura 21 — Reproductor musical en Android nativo con pestañas `Biblioteca`, `Dispositivo` y `YouTube` y modos `CHILL / GYM / STUDY`.**
+
+![Captura 21 - Reproductor Biblioteca en Android](img_entregables/21_android_reproductor_biblioteca.jpg)
+
+22. **Captura 22 — Panel de Administración en Android: listado en vivo de usuarios, contadores, buscador, cambio de rol y eliminación.**
+
+![Captura 22 - Panel Admin Usuarios en Android](img_entregables/22_android_admin_usuarios.jpg)
+
+23. **Captura 23 — Panel de Administración en Android: gestión del Catálogo Musical (publicar, editar y eliminar pistas YouTube/MP3).**
+
+![Captura 23 - Panel Admin Catálogo en Android](img_entregables/23_android_admin_catalogo.jpg)
+
+24. **Captura 24 — Buscador y reproductor de YouTube integrado directamente en la aplicación Android nativa.**
+
+![Captura 24 - Reproductor YouTube en Android](img_entregables/24_android_reproductor_youtube.jpg)
+
 ---
 
 ## 9. Conclusiones
